@@ -1046,31 +1046,39 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
 
 @media screen {
   html[lang="en"] #contact .brand-row {justify-content:flex-end;width:100%}
-  .paper-links,.media-strip:has(> :is(.is-photo,.is-link)) {
-    display:grid;width:100%;min-width:0;align-items:start;
-    grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:18px
+  .paper-links,.inline-links {
+    display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;
+    gap:8px 20px;grid-column:1/-1;width:100%;min-width:0
   }
-  .paper-links {margin-block:16px 24px}
-  .paper-links a,.media-strip .media-thumb.is-link {
-    grid-column:auto;position:relative;display:flex;flex-direction:column;justify-content:center;
-    align-items:center;gap:8px;align-self:start;aspect-ratio:1/1;width:100%;height:auto;
-    min-width:0;min-height:0;overflow:hidden;padding:10px;border-radius:11px;text-align:center
+  .paper-links {margin-block:12px 0}
+  .media-block:has(.inline-links) {margin-block:10px 0}
+  body:not(.edit-mode) .virgool-entry:has(.inline-links) .publication-source {display:none}
+  .media-strip .inline-links .media-thumb.is-link,
+  .paper-links a:nth-child(n),header.site .socials a,
+  .resume-org a,.work-desc a,.resume-desc a,#contact .contact-link {
+    display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;
+    width:auto;max-width:100%;min-width:0;height:auto;min-height:32px;aspect-ratio:auto;
+    padding:0;background:none;border:0;border-radius:0;box-shadow:none;
+    color:#f0f0f0;text-decoration:none;font-size:14px;font-weight:500;
+    transition:none;transform:none;animation:none;overflow:visible
   }
-  .paper-links svg:last-child,.media-strip .link-arrow {
-    position:absolute;top:10px;right:10px;color:#aaa;margin:0
-  }
-  .media-strip .link-copy {width:100%;flex:none;justify-items:center;gap:3px}
-  .media-strip .link-copy bdi {justify-self:center}
-  .media-strip .link-copy small {display:none}
-  .media-strip .link-art {background:none;border:0}
-  .media-strip .media-thumb.is-link .link-art img {width:30px;height:30px}
-  .paper-links img {height:30px}
-  .paper-links img[alt="DOI"] {width:34px;height:34px}
-  body.edit-mode .media-strip .media-thumb.is-link {padding:10px}
-  body.edit-mode .media-strip .link-arrow {display:none}
-}
-@media screen and (max-width:540px) {
-  .paper-links,.media-strip:has(> :is(.is-photo,.is-link)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  header.site .socials a {width:30px;justify-content:center}
+  header.site .socials svg,#contact .brand-row svg {width:20px;height:20px;transition:none;transform:none}
+  #contact .brand-row a {transition:none;transform:none}
+  .media-strip .inline-links .link-art {width:20px;height:20px;background:none;border:0;border-radius:0}
+  .media-strip .inline-links .media-thumb.is-link .link-art img {width:20px;height:20px}
+  .inline-links .link-copy {display:block;flex:0 1 auto}
+  .inline-links .link-copy strong {font:inherit;white-space:normal;overflow-wrap:anywhere}
+  .inline-links .link-copy :is(bdi,small) {display:none}
+  .paper-links img {height:20px}
+  .paper-links img[alt="DOI"] {width:22px;height:22px}
+  .paper-links svg:last-child,.inline-links .link-arrow {position:static;margin:0;color:#aaa;font:14px Arial}
+  .resume-org a::before,.work-desc a::before,#contact .contact-link::before {width:20px;height:20px;flex:none;margin:0}
+  .resume-org a::after,.work-desc a::after,.resume-desc a::after,#contact .contact-link::after {content:"↗";color:#aaa;font:14px Arial}
+  .work-desc a {direction:ltr;overflow-wrap:anywhere;vertical-align:middle}
+  header.site .socials a::after {display:none}
+  body.edit-mode .media-strip .inline-links .media-thumb.is-link {padding-inline-end:34px}
+  body.edit-mode .inline-links .link-arrow {display:none}
 }
   .work-item .publication-source {width:100%;max-width:none;direction:inherit;text-align:start}
   html[lang="fa"] .virgool-entry {direction:rtl;text-align:right}
@@ -1837,6 +1845,8 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
     var strip = block.querySelector('.media-strip');
     if (!strip) return;
     strip.innerHTML = '';
+    var links = document.createElement('div');
+    links.className = 'inline-links';
     var items = getStore(key);
 
     items.forEach(function (item, idx) {
@@ -1856,7 +1866,7 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
         var label = itemName(item), host = '', detail = '', badge = '↗';
         try { var u = new URL(item.url); host = u.hostname; } catch (_) {}
         if (host === 'medcardy.com') {
-          label = T('وب‌سایت مدکاردی','MedCardy website'); badge = 'MC';
+          label = T('مدکاردی','MedCardy'); badge = 'MC';
           detail = '';
         } else if (item.url === 'https://vrgl.ir/WaIuo') {
           badge = 'V'; detail = T('دوره‌های مدیریت کسب‌وکار؛ آری یا خیر؟','Business Management Courses: Yes or No?');
@@ -1886,13 +1896,14 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
         (item.type === 'image' || item.type === 'link' ? '' : '<span class="mt-name">' + escHtml(itemName(item).slice(0, 60)) + '</span>') +
         '<button class="mt-del" type="button" aria-label="حذف" data-del="' + idx + '">×</button>';
       if (item.type === 'link') showLinkLogo(div.querySelector('.link-art'), item);
-      strip.appendChild(div);
+      if (item.type === 'link') {
+        if (!links.parentNode) strip.prepend(links);
+        links.appendChild(div);
+      } else strip.appendChild(div);
     });
   }
   function renderAll() {
-    document.querySelectorAll('a[href^="https://"]').forEach(function (a) {
-      a.dataset.destination = a.hostname + (a.pathname === '/' ? '' : a.pathname);
-    });
+
     document.querySelectorAll('.media-block[data-media]').forEach(function (b) {
       render(b.dataset.media);
     });
