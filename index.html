@@ -1089,6 +1089,7 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
   html[lang="fa"] :is(.resume-item-head,.memory-head,.work-item-head) > :first-child {min-width:0;text-align:right}
   html[lang="fa"] :is(.resume-date,.memory-date,.work-date) {grid-column:2;grid-row:1;white-space:nowrap;margin:0;text-align:left}
   html[lang="fa"] .work-item .publication-source {text-align:right}
+  #about [data-age] {font-variant-numeric:tabular-nums}
 @media print {.portrait {display:none}}
 </style>
 <style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style><style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style>
@@ -1677,22 +1678,27 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
     const years = Math.floor(total / 12), months = total % 12, days = parts.day - 1;
     const unit = (n, name) => n + ' ' + name + (n === 1 ? '' : 's');
     const fa = n => n.toLocaleString('fa-IR');
-    const label = lang === 'fa'
+    // Local midnight is the assumed birth time until a time is supplied.
+    const clock = [parts.hour, parts.minute, parts.second].map(n => String(n).padStart(2,'0')).join(':');
+    const digits = lang === 'fa' ? clock.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : clock;
+    const dateLabel = lang === 'fa'
       ? fa(years) + ' سال، ' + fa(months) + ' ماه و ' + fa(days) + ' روز'
       : unit(years,'year') + ', ' + unit(months,'month') + ' and ' + unit(days,'day') + ' old';
-    const delay = (86400 - parts.hour*3600 - parts.minute*60 - parts.second)*1000 - now.getMilliseconds() + 50;
+    const label = dateLabel + ' ·\u00a0\u2066' + digits + '\u2069';
+    const delay = 1000 - now.getMilliseconds() + 10;
     return { label, delay };
   }
   let ageTimer;
   function refreshAge() {
     clearTimeout(ageTimer);
+    if (document.hidden) return;
     const age = ageAt(new Date(), root.lang);
     const target = document.querySelector('#about [data-age]');
     if (target && target.textContent !== age.label) target.textContent = age.label;
     ageTimer = setTimeout(refreshAge, age.delay);
   }
   window.addEventListener('pageshow', refreshAge);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAge(); });
+  document.addEventListener('visibilitychange', refreshAge);
 
   window.__kazziSetLang = function(lang) {
     if (lang !== 'en') lang = 'fa';
