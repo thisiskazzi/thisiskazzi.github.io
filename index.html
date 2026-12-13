@@ -1092,40 +1092,29 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
   #about [data-age] {font-variant-numeric:tabular-nums}
 
 /* Life timeline */
-#timeline {--rail:clamp(124px,18vw,178px);--track:38px;--indent:20px}
-#timeline h2 {margin-bottom:20px}
-.life-nav {display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:32px;border-bottom:1px solid #292929}
-.life-nav button {font:500 14px/1.6 Vazirmatn,sans-serif;cursor:pointer;color:#aaa;background:none;padding:9px 0;border:none;border-bottom:2px solid transparent}
-.life-nav button[aria-pressed=true],.life-nav button:hover {color:#fff;border-bottom-color:#fff}
-.life-flow {list-style:none;padding:0;margin:0;position:relative}
-.life-flow::before {content:"";position:absolute;inset-block:0;inset-inline-start:calc(var(--rail) + var(--track)/2);width:1px;background:linear-gradient(transparent,#555 32px,#454545 calc(100% - 32px),transparent)}
-.life-event {display:grid;grid-template-columns:var(--rail) var(--track) minmax(0,1fr);align-items:start;padding:17px 0;position:relative;text-decoration:none}
-.life-date {grid-column:1;grid-row:1;text-align:end;color:#c5c5c5;font-size:13px;font-variant-numeric:tabular-nums;line-height:24px;padding-inline-end:var(--indent)}
-.life-icon {grid-column:2;grid-row:1;display:grid;place-items:center;position:relative;width:var(--track);height:var(--track);margin-top:-7px;border-radius:50%;border:1px solid #414141;background:#0c0c0c;color:#ddd}
+#timeline {scroll-margin-top:110px}
+.site-nav a[href="#timeline"] {--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 5v7l5 3'/%3E%3C/svg%3E")}
+@media(max-width:1100px){.site-nav {gap:10px;font-size:12px}}
+@media(max-width:440px){.site-nav a::before {display:block;margin:0 auto 4px}}
+@media(max-width:380px){.site-nav {gap:5px;font-size:10px;justify-content:space-between}}
+.life-flow {display:flex;list-style:none;padding:0 0 20px;margin:24px 0 0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#777 #222}
+.life-flow li {flex:0 0 min(78%,265px);min-width:0;scroll-snap-align:start}
+.life-event {display:grid;grid-template-rows:48px 40px auto;position:relative;text-decoration:none;color:inherit}
+.life-event::before {content:"";position:absolute;top:68px;inset-inline:0;background:#555;height:1px}
+.life-flow li:last-child .life-event::before {width:20px}
+.life-date {grid-row:1;font-size:13px;color:#ccc;align-self:end;padding:0 14px 8px 0;line-height:1.4}
+.life-icon {grid-row:2;display:grid;place-items:center;position:relative;width:40px;height:40px;border-radius:50%;border:1px solid #555;background:#111}
 .life-icon svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.life-text {grid-column:3;grid-row:1;display:grid;gap:5px;min-width:0;padding-inline:var(--indent) 28px;overflow-wrap:anywhere}
-.life-text strong {font-size:17px;font-weight:550;line-height:1.48}
+.life-text {grid-row:3;display:grid;gap:6px;padding-top:14px;padding-inline-end:30px;overflow-wrap:anywhere}
+.life-text strong {font-size:16px;line-height:1.55}
 .life-text small {font-size:13px;color:#aaa;line-height:1.65}
-a.life-event::after {content:"↗";position:absolute;inset-inline-end:2px;top:17px;color:#888;font:16px/24px Arial}
-a.life-event:hover .life-icon,a.life-event:focus-visible .life-icon,.life-event.current .life-icon {color:#090909;background:#eee;border-color:#eee}
-a.life-event:hover::after {color:#fff}
-.life-event.current .life-text strong {font-size:19px}
-.life-divider {font-size:15px;font-weight:500;color:#ccc;margin:36px 0 12px;border-top:1px dashed #444;padding-top:26px}
-.life-flow[hidden],.life-divider[hidden]{display:none}
-:is(.resume-item,.work-item,.memory-item,.skill-group)[id^="milestone-"] {scroll-margin-top:135px}
-@media(max-width:680px){
- #timeline {--rail:0px;--track:32px;--indent:14px}
- .life-event {padding:14px 0}
- .life-date {grid-column:3;grid-row:1;text-align:start;padding-inline-start:var(--indent);font-size:12px;line-height:20px;margin-bottom:4px}
- .life-icon {margin-top:-3px;grid-row:1/3}
- .life-icon svg {width:16px;height:16px}
- .life-text {grid-row:2;padding-inline-end:18px}
- .life-text strong {font-size:15px}
- .life-nav {gap:0 16px;margin-bottom:22px}
- .life-nav button {font-size:13px}
- a.life-event::after {top:13px}
-}
-@media print {.life-nav {display:none}.life-event {break-inside:avoid}}
+a.life-event:is(:hover,:focus-visible) .life-icon {color:#111;background:white}
+.life-event.current,.current .life-date,.current strong {color:#ff5757}
+.current .life-icon {background:#ff5757;color:#100505;border-color:transparent}
+.life-controls {display:flex;gap:8px;margin-top:16px}
+.life-controls button {width:38px;height:38px;border:1px solid #555;border-radius:50%;color:white;background:transparent;cursor:pointer;font-size:19px}
+.life-controls button:hover {background:#333}
+html[dir=rtl] .life-controls button {transform:scaleX(-1)}
 
 @media print {.portrait {display:none}}
 </style>
@@ -1146,6 +1135,7 @@ a.life-event:hover::after {color:#fff}
     <nav class="site-nav" aria-label="Site outline">
       <a href="#about" data-en="About" data-fa="درباره">About</a>
       <a href="#resume" data-en="Resume" data-fa="رزومه">Resume</a>
+      <a href="#timeline" data-en="Timeline" data-fa="خط زمانی">Timeline</a>
       <a href="#works" data-en="Works" data-fa="آثار">Works</a>
       <a href="#contact" data-en="Contact" data-fa="ارتباط">Contact</a>
     </nav>
@@ -1592,17 +1582,11 @@ a.life-event:hover::after {color:#fff}
   <div class="wrap">
     <span class="eyebrow" data-en="Timeline" data-fa="خط زمانی">Timeline</span>
     <h2 id="life-title" data-en="My life so far" data-fa="زندگی من تا امروز">My life so far</h2>
-    <div class="life-nav" role="group" aria-labelledby="life-title">
-      <button type="button" data-life="all" data-en="All" data-fa="همه" aria-pressed="true">All</button>
-      <button type="button" data-life="study" data-en="Education" data-fa="تحصیل" aria-pressed="false">Education</button>
-      <button type="button" data-life="work" data-en="Work" data-fa="کار" aria-pressed="false">Work</button>
-      <button type="button" data-life="award" data-en="Awards" data-fa="جوایز" aria-pressed="false">Awards</button>
-      <button type="button" data-life="writing" data-en="Writing" data-fa="نوشته‌ها" aria-pressed="false">Writing</button>
-      <button type="button" data-life="life" data-en="Personal" data-fa="شخصی" aria-pressed="false">Personal</button>
+    <div class="life-controls">
+      <button type="button" aria-controls="life-dated" id="newer">←</button>
+      <button type="button" aria-controls="life-dated" id="older">→</button>
     </div>
-    <ol class="life-flow" id="life-dated"></ol>
-    <h3 class="life-divider" data-en="Other activities · Date not recorded" data-fa="سایر فعالیت‌ها بدون تاریخ ثبت‌شده">Other activities · Date not recorded</h3>
-    <ul class="life-flow" id="life-other"></ul>
+    <ol class="life-flow" id="life-dated" tabindex="0" aria-labelledby="life-title"></ol>
   </div>
 </section>
 
@@ -2603,8 +2587,24 @@ a.life-event:hover::after {color:#fff}
 <script>
 (function () {
   const panel = document.getElementById('timeline');
-  const dated = panel.querySelector('#life-dated'), other = panel.querySelector('#life-other');
-  const controls = panel.querySelectorAll('[data-life]');
+  const dated = panel.querySelector('#life-dated');
+  const newer = panel.querySelector('#newer'), older = panel.querySelector('#older');
+  for (const [button, step] of [[newer,-1],[older,1]]) {
+    button.onclick = () => dated.scrollBy({
+      left: step * dated.firstElementChild.offsetWidth * (getComputedStyle(dated).direction==='rtl' ? -1 : 1),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+  let midnight;
+  function refreshToday() {
+    const now = new Date();
+    const locale = document.documentElement.lang === 'fa' ? 'fa-IR' : 'en-GB';
+    dated.querySelector('.current .life-date').textContent = now.toLocaleDateString(locale,{dateStyle:'full'});
+    clearTimeout(midnight);
+    midnight = setTimeout(refreshToday, new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+50);
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshToday()});
+  window.addEventListener('pageshow',refreshToday);
   const icons = {
     birth:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
     study:'M2 9l10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6m4-2v7',
@@ -2614,7 +2614,6 @@ a.life-event:hover::after {color:#fff}
     life:'M3 5h18v14H3ZM3 16l6-6 5 5 3-3 4 4M16 8h.1',
     now:'M5 12h14M12 5v14'
   };
-  let filter = 'all';
   const text = (node, selector) => node.querySelector(selector)?.textContent.trim() || '';
   function renderLife() {
     const fa = document.documentElement.lang === 'fa';
@@ -2662,20 +2661,15 @@ a.life-event:hover::after {color:#fff}
       }
       row.append(icon,words);li.append(row);list.append(li);
     }
-    dated.replaceChildren();other.replaceChildren();
-    if(filter==='all'||filter==='life') add(dated,{kind:'birth',date:T('1 Oct 2003','۹ مهر ۱۳۸۲'),title:T('I was born','تولد من')});
-    entries.sort((a,b)=>a.order-b.order).forEach(entry=>{
-      if(filter==='all'||filter===entry.kind) add(entry.order ? dated : other,entry);
-    });
-    if(filter==='all') add(dated,{kind:'now',date:T('Today','امروز'),title:T('What I’m working on','فعالیت‌های امروز من'),note:T('MedCardy, computer engineering and the Executive DBA program','مدکاردی، مهندسی کامپیوتر و دورهٔ Executive DBA')});
-    other.hidden=!other.children.length;
-    panel.querySelector('.life-divider').hidden=other.hidden;
-    dated.hidden=!dated.children.length;
-    controls.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.life===filter)));
+    newer.setAttribute('aria-label',T('Newer event','رویداد جدیدتر'));
+    older.setAttribute('aria-label',T('Older event','رویداد قدیمی‌تر'));
+    dated.replaceChildren();
+    add(dated,{kind:'now',date:true,title:T('Today','امروز'),note:T('MedCardy, computer engineering and the Executive DBA program','مدکاردی، مهندسی کامپیوتر و دورهٔ Executive DBA')});
+    refreshToday();
+    entries.push({kind:'birth',order:200310,date:T('1 Oct 2003','۹ مهر ۱۳۸۲'),title:T('I was born','تولد من')});
+    entries.sort((a,b)=>(b.order||0)-(a.order||0)).forEach(entry=>add(dated,entry));
   }
   panel.addEventListener('click',event=>{
-    const button=event.target.closest('[data-life]');
-    if(button){filter=button.dataset.life;renderLife();return;}
     const link=event.target.closest('a.life-event');
     if(link && document.getElementById(link.hash.slice(1))?.closest('.work-group[hidden]'))
       document.querySelector('#works [data-filter="all"]').click();
