@@ -2657,7 +2657,8 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
       if(panel.contains(node)) return;
       const item=node.closest('.resume-item,.memory-item,.work-item,article,li,[data-timeline-date]')||node.parentElement;
       const title=item.querySelector('h4,.work-title,h3,h2,h1,h5,.title')?.textContent.trim()||item.dataset.title||item.textContent.trim();
-      const raw=node.dataset.timelineDate||node.dateTime||node.dataset.en||node.textContent;
+      const edited=node.isContentEditable && node.textContent.trim()!==node.dataset[rtl?"fa":"en"];
+      const raw=node.dataset.timelineDate||node.dateTime||(edited?node.textContent:node.dataset.en)||node.textContent;
       const d=parseDate(raw);
       if(!(d>=birth&&d<=today)||!title) return;
       if(!item.id) item.id='milestone-'+(++serial);
