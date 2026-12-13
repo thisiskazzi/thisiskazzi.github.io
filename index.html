@@ -1104,7 +1104,9 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
 #life-axis .today,#life-days .today {background:#ff5656;box-shadow:0 0 0 5px #ff565620;z-index:1}
 #life-axis .needle {height:42px;top:calc(50% - 21px);background:white}
 #life-axis .edge {position:absolute;top:0;font:500 13px Vazirmatn,sans-serif}
-#life-axis .end {inset-inline-end:0;color:#ff5656}
+html[lang="fa"] #life-axis .edge,html[lang="fa"] #life-days span {direction:rtl}
+#life-axis .edge:not(.end) {left:0}
+#life-axis .end {right:0;color:#ff5656}
 #life-days {height:74px;overflow:hidden;position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none}
 #life-days span {position:absolute;top:3px;transform:translateX(-50%);color:#aaa;font-size:12px;white-space:nowrap}
 #life-days:after {content:"";position:absolute;top:56px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-bottom-color:white}
@@ -1582,8 +1584,8 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
     <span class="eyebrow" data-en="Timeline" data-fa="خط زمانی">Timeline</span>
     <h2 id="life-title" data-en="My life so far" data-fa="زندگی من تا امروز">My life so far</h2>
     <p id="life-help" data-en="Move across the line to explore. Drag the daily scale for precision." data-fa="روی خط حرکت کنید. برای انتخاب دقیق روز، خط‌کش روزانه را بکشید.">Move across the line to explore. Drag the daily scale for precision.</p>
-    <div id="life-axis" role="slider" tabindex="0" aria-labelledby="life-title" aria-describedby="life-help"></div>
-    <div id="life-days" aria-hidden="true"></div>
+    <div id="life-axis" dir="ltr" role="slider" tabindex="0" aria-labelledby="life-title" aria-describedby="life-help"></div>
+    <div id="life-days" dir="ltr" aria-hidden="true"></div>
     <div id="life-readout"></div>
     <div id="life-links"></div>
   </div>
@@ -2610,7 +2612,7 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
     if(!iso && !/\b(?:19|20)\d\d\b/.test(start)) return;
     return iso ? Date.UTC(+iso[1],iso[2]-1,+(iso[3]||1))/unit : Date.parse(start+' UTC')/unit;
   }
-  function position(ratio){return 100*(rtl?1-ratio:ratio)+'%'}
+  function position(ratio){return 100*ratio+'%'}
   function put(parent,tag,cls,label,left){
     const node=document.createElement(tag);
     node.className=cls;
@@ -2679,10 +2681,10 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
   function seek(e){
     const rect=axis.getBoundingClientRect();
     const x=(e.clientX-rect.left)/rect.width;
-    if(x*rect.width<=2 || (1-x)*rect.width<=2) return draw((x<.5)!==rtl?birth:today);
+    if(x*rect.width<=2 || (1-x)*rect.width<=2) return draw(x<.5?birth:today);
     if(e.target.closest(".end")) return draw(today);
     if(e.target.closest(".edge")) return draw(birth);
-    const day=birth+(rtl?1-x:x)*(today-birth);
+    const day=birth+x*(today-birth);
     const near=dates.reduce((a,b)=>Math.abs(b-day)<Math.abs(a-day)?b:a);
     draw(Math.abs(near-day)*rect.width/(today-birth)<5?near:day);
   }
@@ -2691,13 +2693,13 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
   let origin,initial;
   days.onpointerdown=e=>{days.setPointerCapture(e.pointerId);origin=e.clientX;initial=selected};
   days.onpointermove=e=>{
-    if(days.hasPointerCapture(e.pointerId)) draw(initial+(origin-e.clientX)*(rtl?-1:1)/10);
+    if(days.hasPointerCapture(e.pointerId)) draw(initial+(origin-e.clientX)/10);
   };
   days.onpointerup=e=>{
-    if(Math.abs(origin-e.clientX)<4) draw(initial+(origin-days.getBoundingClientRect().left-days.clientWidth/2)*(rtl?-1:1)/10);
+    if(Math.abs(origin-e.clientX)<4) draw(initial+(origin-days.getBoundingClientRect().left-days.clientWidth/2)/10);
   };
   axis.onkeydown=e=>{
-    const keys={Home:birth,End:today,ArrowLeft:selected+(rtl?1:-1),ArrowRight:selected+(rtl?-1:1),
+    const keys={Home:birth,End:today,ArrowLeft:selected-1,ArrowRight:selected+1,
       PageUp:dates.find(d=>d>selected)||today,PageDown:dates.slice().reverse().find(d=>d<selected)||birth};
     if(Object.hasOwn(keys,e.key)){e.preventDefault();draw(keys[e.key])}
   };
