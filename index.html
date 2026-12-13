@@ -1010,13 +1010,23 @@ body:not(.edit-mode) #works:not(:has(.work-group[data-cat="channels"] .work-item
 body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
 .resume-item-head h4,.resume-org,.work-title {min-width:0;overflow-wrap:anywhere}
 
-  .paper-links a {min-width:100px;min-height:44px;gap:12px}
-  .paper-links a:first-child {background:#151515;border-color:#444}
-  .paper-links a:first-child:hover {background:#282828;border-color:#aaa}
-  .paper-links img {height:29px;width:auto;object-fit:contain}
-  .paper-links svg:last-child {color:#ccc}
-  .link-art:has(img.virgool) {background:#fafafa}
-  .media-thumb.is-link .link-art img.virgool {width:83%;height:83%}
+  :root {--link-logo-size:24px}
+  .paper-links {display:grid;grid-template-columns:repeat(2,minmax(0,132px));gap:10px}
+  .paper-links a {display:grid;grid-template-columns:minmax(0,1fr) 14px;justify-items:center;
+    width:100%;min-width:0;min-height:46px;padding:0 12px;gap:8px;
+    background:#101010;border-color:#353535}
+  .paper-links a:first-child {background:#101010;border-color:#353535}
+  .paper-links a:hover,.paper-links a:first-child:hover {background:#1b1b1b;border-color:#777}
+  .paper-links img {height:var(--link-logo-size);width:auto;max-width:100%;object-fit:contain;filter:grayscale(1)}
+  .paper-links img[alt="DOI"] {width:27px;height:27px;clip-path:circle(45% at 45% 50%);filter:grayscale(1) brightness(1.46)}
+  .paper-links svg:last-child {color:#bcbcbc;margin:0}
+  .media-strip .link-art {background:#1a1a1a;border:1px solid #303030}
+  .media-strip .media-thumb.is-link .link-art img {width:var(--link-logo-size);height:var(--link-logo-size);filter:grayscale(1)}
+  .media-strip .media-thumb.is-link .link-art img.virgool {filter:grayscale(1) brightness(2.2)}
+  .media-strip .media-thumb.is-link .link-art img.full-logo {width:30px;height:30px}
+  .brand-row svg {width:var(--link-logo-size);height:var(--link-logo-size)}
+  .brand-row {gap:clamp(12px,3vw,30px)}
+  @media(max-width:480px){.brand-row {--link-logo-size:20px;justify-content:space-between;gap:8px}}
   .resume-org a[href*="telegram.me/"]::before,.work-desc a:is([href*="t.me/"],[href*="instagram.com/"],[href*="github.com/"],[href*="orcid.org/"])::before,.site-nav a::before,.contact-link::before {
     content:"";display:inline-block;width:1.04em;height:1.04em;vertical-align:-.16em;margin-inline-end:.42em;
     background-color:currentColor;mask:var(--symbol) center/contain no-repeat
