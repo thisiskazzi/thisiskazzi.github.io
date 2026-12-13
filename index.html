@@ -776,18 +776,18 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 /* KazziBlanka — screen presentation */
 @media screen {
   :root {
-    --bg:#00203F; --line:#E6E9EC; --line-dim:#E6E9ECC9;
-    --line-faint:#E6E9EC38; --accent:#36ECDE;
+    --bg:#030405; --line:#E1EEF0; --line-dim:#E1EEF0C9;
+    --line-faint:#E1EEF038; --accent:#B0ECF5;
     --gap-xl:clamp(42px,5vw,68px);
   }
   body {background:var(--bg)}
-  ::selection {background:var(--accent);color:#00203F}
-  header.site {background:rgba(0,32,63,.95);box-shadow:0 1px #36ECDE30}
+  ::selection {background:var(--accent);color:#030405}
+  header.site {background:rgba(3,4,5,.96);box-shadow:0 1px #B0ECF530}
   .brand {font-weight:700;letter-spacing:.065em}
-  .site-nav a {font-weight:500;color:#E6E9EC}
+  .site-nav a {font-weight:500;color:#E1EEF0}
   .site-nav a:hover,.socials a:hover,.contact-list a:hover {color:var(--accent)}
   .lang-switch button[aria-pressed=true],.work-filters button[aria-pressed=true] {
-    background:var(--accent);color:#00203F;box-shadow:none;font-weight:700
+    background:var(--accent);color:#030405;box-shadow:none;font-weight:700
   }
   .wrap {max-width:860px}
   header.site .wrap {max-width:1100px}
@@ -809,10 +809,10 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
   .hero .mark {grid-column:3;grid-row:1/3;opacity:1;animation:none;align-self:center;justify-self:center;width:100%;height:auto;margin:0;filter:none}
   .mark path {stroke:var(--accent);stroke-width:22}
   .hero h1 {font:700 20px/20px Arial,sans-serif;letter-spacing:-.03em;margin:0;text-shadow:none}
-  .hero .role {font-size:14px;line-height:18px;color:#E6E9EC;font-weight:400;margin:2px 0 0;max-width:100%}
+  .hero .role {font-size:14px;line-height:18px;color:#E1EEF0;font-weight:400;margin:2px 0 0;max-width:100%}
   .hero .scroll-cue {position:static;transform:none;flex-direction:row;gap:12px;margin-top:30px}
   .hero .scroll-cue span.line {height:28px}
-  .scroll-cue {color:#E6E9ECC9}
+  .scroll-cue {color:#E1EEF0C9}
   .scroll-cue span.line::after {background:var(--accent)}
   .eyebrow,.resume-block>h3,.work-group>h3 {color:var(--accent);font-size:14px;font-weight:600}
   .eyebrow::before {content:"";display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-inline-end:12px}
@@ -821,23 +821,23 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
   html[lang=en] h2 {letter-spacing:-.045em}
   #about .about-grid {gap:12px}
   #about h2 {margin:0}
-  #about p {font-size:clamp(16px,1.65vw,21px);line-height:2.15;font-weight:400;color:#E6E9EC;margin:0}
-  #resume {background:#00203F}
-  .resume-meta {font-size:14px;color:#E6E9ECC9}
+  #about p {font-size:clamp(16px,1.65vw,21px);line-height:2.15;font-weight:400;color:#E1EEF0;margin:0}
+  #resume {background:#030405}
+  .resume-meta {font-size:14px;color:#E1EEF0C9}
   .resume-block>h3,.work-group>h3 {border:0;margin-bottom:0}
   section :is(.resume-item,.work-item,.memory-item) {
     padding:clamp(16px,2.4vw,28px);margin-bottom:14px;
     background:transparent;
-    border:0;border-bottom:1px dashed #E6E9EC40;border-radius:0;padding-inline:0;grid-template-columns:minmax(0,1fr);
+    border:0;border-bottom:1px dashed #E1EEF040;border-radius:0;padding-inline:0;grid-template-columns:minmax(0,1fr);
     transition:border-color .2s
   }
-  section :is(.resume-item,.work-item,.memory-item):hover {border-color:#36ECDE}
+  section :is(.resume-item,.work-item,.memory-item):hover {border-color:#B0ECF5}
   .resume-item-head h4,.memory-head h4,.work-title {font-size:clamp(17px,2vw,22px);font-weight:600}
-  .resume-date,.memory-date,.work-date {color:#36ECDE;font-weight:500}
-  .resume-desc,.work-desc,.memory-text p {color:#E6E9EC;line-height:1.9}
+  .resume-date,.memory-date,.work-date {color:#B0ECF5;font-weight:500}
+  .resume-desc,.work-desc,.memory-text p {color:#E1EEF0;line-height:1.9}
   .resume-desc li::before {color:var(--accent)}
-  .skill-tags>span,.work-tags span {background:#2F2F2F;color:#E6E9EC;box-shadow:none;border-color:#E6E9EC38}
-  .skill-tags>span:hover {background:#2F2F2F;color:var(--accent)}
+  .skill-tags>span,.work-tags span {background:#0C1113;color:#E1EEF0;box-shadow:none;border-color:#E1EEF038}
+  .skill-tags>span:hover {background:#0C1113;color:var(--accent)}
   .media-thumb {border-radius:13px}
   #contact {background:var(--bg)}
   .contact-link {color:var(--accent);overflow-wrap:anywhere}
@@ -845,7 +845,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 }
 @media screen and (min-width:850px) {
   #about .about-grid {grid-template-columns:1fr 3fr;align-items:baseline}
-  #about p {border-inline-start:1px solid #E6E9EC38;padding-inline-start:clamp(28px,4vw,58px)}
+  #about p {border-inline-start:1px solid #E1EEF038;padding-inline-start:clamp(28px,4vw,58px)}
 }
 @media screen and (max-width:760px) {
   .hero {padding-top:155px;padding-bottom:38px}
@@ -880,6 +880,21 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
   .hero {column-gap:8px}
   .hero h1 {font-size:18px}
   .hero .role {font-size:12px}
+}
+@media screen {
+  .hero .mark {filter:drop-shadow(0 0 7px #82E6FF35)}
+  .hero::after {
+    content:"";position:absolute;pointer-events:none;bottom:0;inset-inline:var(--pad-x);
+    height:38px;opacity:.72;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='38' fill='none' stroke='%23afe7f2'%3E%3Cg opacity='.48'%3E%3Cpath d='M0 37h89l16-16h74l12-12h63M0 32h83l16-16h70l12-12h42M0 27h77l16-16h53M112 37l10-10h85l12-12h77l12 12h112M159 37l5-5h49l12-12h65l12 12h118'/%3E%3C/g%3E%3Cg fill='%23c9f8ff'%3E%3Ccircle cx='254' cy='9' r='2'/%3E%3Ccircle cx='223' cy='4' r='1.5'/%3E%3Ccircle cx='146' cy='11' r='2'/%3E%3C/g%3E%3C/svg%3E") right bottom no-repeat;
+    mask-image:linear-gradient(90deg,transparent 0%,black 42%,black 94%,transparent)
+  }
+  [dir=rtl] .hero::after {transform:scaleX(-1)}
+  .socials a,.lang-switch,.work-filters button {background-color:#080C0D}
+  .media-thumb:not(.is-link),.mm-card,.edit-toolbar {background:#080C0D}
+  .resume-org,.memory-place,.resume-desc,.work-desc,.memory-text p {color:#BFCDD0}
+  .eyebrow::before {box-shadow:0 0 7px #B0ECF544}
+  section:not(.hero) {border-top-color:#B0ECF51F}
 }
 @media print {.portrait {display:none}}
 </style>
