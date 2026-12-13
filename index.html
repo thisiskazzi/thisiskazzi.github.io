@@ -1074,9 +1074,12 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
 }
   .work-item .publication-source {width:100%;max-width:none;direction:inherit;text-align:start}
   html[lang="fa"] .virgool-entry {direction:rtl;text-align:right}
-  html[lang="fa"] .virgool-entry .work-item-head {display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-  html[lang="fa"] .virgool-entry .work-item-head .work-title {flex:auto;width:100%;text-align:right}
-  html[lang="fa"] .virgool-entry .work-date {align-self:flex-start;text-align:right;margin:0}
+  html[lang="fa"] :is(.resume-item-head,.memory-head,.work-item-head) {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;direction:rtl;
+    align-items:baseline;column-gap:clamp(10px,2vw,18px)
+  }
+  html[lang="fa"] :is(.resume-item-head,.memory-head,.work-item-head) > :first-child {min-width:0;text-align:right}
+  html[lang="fa"] :is(.resume-date,.memory-date,.work-date) {grid-column:2;grid-row:1;white-space:nowrap;margin:0;text-align:left}
   html[lang="fa"] .work-item .publication-source {text-align:right}
 @media print {.portrait {display:none}}
 </style>
