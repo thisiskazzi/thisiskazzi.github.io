@@ -987,7 +987,19 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
   .opening #about .about-grid {grid-template-columns:1fr 4fr;align-items:baseline}
 }
 
-.work-tags a {font-size:13px;color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
+.work-group[data-cat="docs"] .work-title {direction:ltr;text-align:left;line-height:1.55;text-wrap:pretty;max-width:none}
+  .paper-links {gap:10px;margin-top:16px}
+  .paper-links a {display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:42px;padding:0 15px;border:1px solid #444;border-radius:12px;
+    background:#151515;color:#fafafa;font:600 14px Arial,sans-serif;text-decoration:none}
+  .paper-links a:first-child {background:#eee;color:#101010;border-color:#eee}
+  .paper-links a:hover {background:#282828;border-color:#aaa}
+  .paper-links a:first-child:hover {background:white}
+  .paper-links a[data-destination]::after {display:none}
+  .paper-links svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .paper-links svg:last-child {width:14px;height:14px;opacity:.7;margin-left:3px}
+  @media(max-width:380px){.paper-links a {padding:0 10px;gap:6px}}
+
 @media print {.portrait {display:none}}
 </style>
 <style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style><style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style>
@@ -1388,19 +1400,21 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       <h3 data-en="Docs — Papers &amp; Books" data-fa="مستندات — مقاله و کتاب" class="">مستندات — مقاله و کتاب</h3>
       <div class="work-item">
         <div class="work-item-head">
-          <p class="work-title" data-en="The Emerging Role of Honokiol in Leukemia Therapy: Focus on Mechanisms and Evidence: A Narrative Review" data-fa="نقش نوظهور هونوکیول در درمان لوسمی با تمرکز بر سازوکارها و شواهد؛ مروری روایتی">نقش نوظهور هونوکیول در درمان لوسمی با تمرکز بر سازوکارها و شواهد؛ مروری روایتی</p>
+          <p class="work-title" lang="en" dir="ltr" data-en="The Emerging Role of Honokiol in Leukemia Therapy: Focus on Mechanisms and Evidence: A Narrative Review" data-fa="The Emerging Role of Honokiol in Leukemia Therapy: Focus on Mechanisms and Evidence: A Narrative Review">The Emerging Role of Honokiol in Leukemia Therapy: Focus on Mechanisms and Evidence: A Narrative Review</p>
           <span class="work-date" data-en="1 Dec 2026" data-fa="۱۰ آذر ۱۴۰۵">۱۰ آذر ۱۴۰۵</span>
         </div>
-        <p class="work-desc" dir="ltr">Health Science Reports · 9(12) · e73580</p>
-        <p class="work-desc" data-en="Third author · Mohammad Hossein Kazemi" data-fa="نویسندهٔ سوم · محمدحسین کاظمی">نویسندهٔ سوم · محمدحسین کاظمی</p>
-        <div class="work-tags"><a dir="ltr" href="https://doi.org/10.1002/hsr2.73580" target="_blank" rel="noopener">DOI · 10.1002/hsr2.73580</a><a href="https://pubmed.ncbi.nlm.nih.gov/43129266/" target="_blank" rel="noopener">PubMed</a></div>
+        <p class="work-desc" dir="ltr">Health Science Reports · 9(12)</p>
+        <div class="work-tags paper-links">
+          <a dir="ltr" href="https://doi.org/10.1002/hsr2.73580" target="_blank" rel="noopener" aria-label="DOI 10.1002/hsr2.73580"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8m-8 4h5"/></svg>DOI<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <a dir="ltr" href="https://pubmed.ncbi.nlm.nih.gov/43129266/" target="_blank" rel="noopener" aria-label="PubMed 43129266"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>PubMed<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        </div>
         <div class="media-block" data-media="work-hsr2-73580"><div class="media-strip"></div><button type="button" class="media-add" data-add="work-hsr2-73580"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">افزودن رسانه</span></button></div>
       </div>
 
       
 
       
-    <div class="work-item"><div class="work-item-head"><p class="work-title" data-en="New item" data-fa="دوره های مدیریت کسب و کار: آری یا خیر؟">دوره های مدیریت کسب و کار: آری یا خیر؟</p><span class="work-date" data-en="2024–2025" data-fa="۱۴۰۳">۱۴۰۳</span></div><p class="work-desc" data-en="Description…" data-fa="توضیحات…">توضیحات…</p><div class="work-tags"><span class="" data-en="tag" data-fa="تگ">تگ</span></div><div class="media-block" data-media="new-1789887767598-499"><div class="media-strip"></div><button type="button" class="media-add" data-add="new-1789887767598-499"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">افزودن رسانه</span></button></div></div></div>
+    <div class="work-item"><div class="work-item-head"><p class="work-title" lang="en" dir="ltr" data-en="Business Management Courses: Yes or No?" data-fa="Business Management Courses: Yes or No?">Business Management Courses: Yes or No?</p><span class="work-date" data-en="2024–2025" data-fa="۱۴۰۳">۱۴۰۳</span></div><p class="work-desc" data-en="Description…" data-fa="توضیحات…">توضیحات…</p><div class="work-tags"><span class="" data-en="tag" data-fa="تگ">تگ</span></div><div class="media-block" data-media="new-1789887767598-499"><div class="media-strip"></div><button type="button" class="media-add" data-add="new-1789887767598-499"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">افزودن رسانه</span></button></div></div></div>
 
     <div class="work-group" data-cat="audio">
       <h3 data-en="Audio — Podcast" data-fa="صوتی — پادکست" class="">صوتی — پادکست</h3>
@@ -1781,7 +1795,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
           label = T('وب‌سایت مدکاردی','MedCardy website'); badge = 'MC';
           detail = '';
         } else if (item.url === 'https://vrgl.ir/WaIuo') {
-          badge = 'V'; detail = T('دوره‌های مدیریت کسب‌وکار؛ آری یا خیر؟','Business management courses: yes or no?');
+          badge = 'V'; detail = 'Business Management Courses: Yes or No?';
         } else if (host) {
           var brand = host.replace(/^www\./, '').split('.')[0];
           var words = brand.split(/[-_]+/).filter(Boolean);
@@ -2011,6 +2025,11 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     var simpleText = el.matches('.resume-item-head h4, .resume-date, .resume-org, .memory-head h4, .memory-date, .memory-place, .work-title, .work-date, .work-desc, .skill-group h4') &&
       !el.matches('.resume-desc, .memory-text');
 
+    if (el.matches('.work-group[data-cat="docs"] .work-title')) {
+      el.lang = 'en'; el.dir = 'ltr';
+      el.dataset.en = el.dataset.fa = clone.textContent.trim();
+      return;
+    }
     el.setAttribute('data-' + lang, simpleText ? clone.textContent.trim() : clone.innerHTML);
   }
 
