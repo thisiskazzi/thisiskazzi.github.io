@@ -1097,24 +1097,23 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
 @media(max-width:1100px){.site-nav {gap:10px;font-size:12px}}
 @media(max-width:440px){.site-nav a::before {display:block;margin:0 auto 4px}}
 @media(max-width:380px){.site-nav {gap:5px;font-size:10px;justify-content:space-between}}
-.life-flow {display:flex;list-style:none;padding:0 0 20px;margin:24px 0 0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#777 #222}
-.life-flow li {flex:0 0 min(78%,265px);min-width:0;scroll-snap-align:start}
-.life-event {display:grid;grid-template-rows:48px 40px auto;position:relative;text-decoration:none;color:inherit}
-.life-event::before {content:"";position:absolute;top:68px;inset-inline:0;background:#555;height:1px}
-.life-flow li:last-child .life-event::before {width:20px}
-.life-date {grid-row:1;font-size:13px;color:#ccc;align-self:end;padding:0 14px 8px 0;line-height:1.4}
-.life-icon {grid-row:2;display:grid;place-items:center;position:relative;width:40px;height:40px;border-radius:50%;border:1px solid #555;background:#111}
-.life-icon svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.life-text {grid-row:3;display:grid;gap:6px;padding-top:14px;padding-inline-end:30px;overflow-wrap:anywhere}
-.life-text strong {font-size:16px;line-height:1.55}
-.life-text small {font-size:13px;color:#aaa;line-height:1.65}
-a.life-event:is(:hover,:focus-visible) .life-icon {color:#111;background:white}
-.life-event.current,.current .life-date,.current strong {color:#ff5757}
-.current .life-icon {background:#ff5757;color:#100505;border-color:transparent}
-.life-controls {display:flex;gap:8px;margin-top:16px}
-.life-controls button {width:38px;height:38px;border:1px solid #555;border-radius:50%;color:white;background:transparent;cursor:pointer;font-size:19px}
-.life-controls button:hover {background:#333}
-html[dir=rtl] .life-controls button {transform:scaleX(-1)}
+#life-axis {position:relative;margin:32px 10px 0;height:76px;touch-action:pan-y;cursor:crosshair}
+#life-axis:before,#life-days:before {content:"";position:absolute;inset:50% 0 auto;height:1px;background:#666}
+#life-axis i,#life-days i {position:absolute;top:50%;width:1px;height:7px;background:#666;pointer-events:none}
+#life-axis .mark,#life-days .mark {width:9px;height:9px;border-radius:50%;background:#ddd;transform:translate(-50%,-50%)}
+#life-axis .today,#life-days .today {background:#ff5656;box-shadow:0 0 0 5px #ff565620;z-index:1}
+#life-axis .needle {height:42px;top:calc(50% - 21px);background:white}
+#life-axis .edge {position:absolute;top:0;font:500 13px Vazirmatn,sans-serif}
+#life-axis .end {inset-inline-end:0;color:#ff5656}
+#life-days {height:74px;overflow:hidden;position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none}
+#life-days span {position:absolute;top:3px;transform:translateX(-50%);color:#aaa;font-size:12px;white-space:nowrap}
+#life-days:after {content:"";position:absolute;top:56px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-bottom-color:white}
+#life-readout {text-align:center;font-size:18px;font-weight:500;min-height:36px}
+#life-links {display:grid;gap:12px;margin:12px auto;max-width:680px}
+#life-links a,#life-links div {display:grid;gap:4px;padding:12px 0;border-top:1px solid #333;color:#eee;text-decoration:none}
+#life-links small,#life-help {color:#aaa;font-size:13px}
+#life-links a:hover {text-decoration:underline}
+#timeline .live {color:#ff5656}
 
 @media print {.portrait {display:none}}
 </style>
@@ -1582,11 +1581,11 @@ html[dir=rtl] .life-controls button {transform:scaleX(-1)}
   <div class="wrap">
     <span class="eyebrow" data-en="Timeline" data-fa="خط زمانی">Timeline</span>
     <h2 id="life-title" data-en="My life so far" data-fa="زندگی من تا امروز">My life so far</h2>
-    <div class="life-controls">
-      <button type="button" aria-controls="life-dated" id="newer">←</button>
-      <button type="button" aria-controls="life-dated" id="older">→</button>
-    </div>
-    <ol class="life-flow" id="life-dated" tabindex="0" aria-labelledby="life-title"></ol>
+    <p id="life-help" data-en="Move across the line to explore. Drag the daily scale for precision." data-fa="روی خط حرکت کنید. برای انتخاب دقیق روز، خط‌کش روزانه را بکشید.">Move across the line to explore. Drag the daily scale for precision.</p>
+    <div id="life-axis" role="slider" tabindex="0" aria-labelledby="life-title" aria-describedby="life-help"></div>
+    <div id="life-days" aria-hidden="true"></div>
+    <div id="life-readout"></div>
+    <div id="life-links"></div>
   </div>
 </section>
 
@@ -2587,96 +2586,132 @@ html[dir=rtl] .life-controls button {transform:scaleX(-1)}
 <script>
 (function () {
   const panel = document.getElementById('timeline');
-  const dated = panel.querySelector('#life-dated');
-  const newer = panel.querySelector('#newer'), older = panel.querySelector('#older');
-  for (const [button, step] of [[newer,-1],[older,1]]) {
-    button.onclick = () => dated.scrollBy({
-      left: step * dated.firstElementChild.offsetWidth * (getComputedStyle(dated).direction==='rtl' ? -1 : 1),
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  const axis=panel.querySelector('#life-axis'), days=panel.querySelector('#life-days');
+  const readout=panel.querySelector('#life-readout'), links=panel.querySelector('#life-links');
+  const unit=86400000, birth=Date.UTC(2003,9,1)/unit;
+  let today, selected, groups, dates, rtl, locale, timer, serial=0;
+  const format=(day,options)=>new Date(day*unit).toLocaleDateString(locale,{timeZone:'UTC',...options});
+  const faDates=new Map();
+  function parseDate(value) {
+    const s=value.trim().replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);
+    if(/^([0-9]{1,2} )?([آ-ی]+ )?1[34]\d\d/.test(s)){
+      if(!faDates.size){
+        const fmt=new Intl.DateTimeFormat('fa-IR-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+        for(let d=birth;d<=today+366;d++){
+          const parts=Object.fromEntries(fmt.formatToParts(d*unit).map(p=>[p.type,p.value]));
+          for(const k of [parts.year,parts.month+' '+parts.year,parts.day+' '+parts.month+' '+parts.year])
+            if(!faDates.has(k)) faDates.set(k,d);
+        }
+      }
+      return faDates.get(s.split(/[-–—]/)[0].trim());
+    }
+    const iso=s.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?\b/);
+    const start=s.split(/[–—]|\s+-\s+|(?<=\d{4})-/)[0].trim();
+    if(!iso && !/\b(?:19|20)\d\d\b/.test(start)) return;
+    return iso ? Date.UTC(+iso[1],iso[2]-1,+(iso[3]||1))/unit : Date.parse(start+' UTC')/unit;
+  }
+  function position(ratio){return 100*(rtl?1-ratio:ratio)+'%'}
+  function put(parent,tag,cls,label,left){
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=label;
+    if(left) node.style.left=left;
+    parent.append(node);
+    return node;
+  }
+  function draw(day){
+    selected=Math.max(birth,Math.min(today,Math.round(day)));
+    axis.querySelector('.needle').style.left=position((selected-birth)/(today-birth));
+    const label=format(selected,{dateStyle:'full'});
+    axis.setAttribute('aria-valuenow',selected-birth);
+    axis.setAttribute('aria-valuetext',label);
+    readout.textContent=label;
+    readout.className=selected===today?'live':'';
+    days.replaceChildren();
+    const width=days.clientWidth||320, count=Math.ceil(width/20);
+    for(let d=Math.max(birth,selected-count);d<=Math.min(today,selected+count);d++){
+      const left=position(.5+(d-selected)*10/width);
+      put(days,'i',groups.has(d)?'mark'+(d===today?' today':''):'','',left);
+      if(d%10===0) put(days,'span','',format(d,{day:'numeric',month:'short'}),left);
+    }
+    const nearest=dates.reduce((a,b)=>Math.abs(b-selected)<Math.abs(a-selected)?b:a);
+    links.replaceChildren();
+    if(nearest!==selected) put(links,'small','',rtl?'نزدیک‌ترین رویداد':'Nearest event');
+    for(const entry of groups.get(nearest)){
+      const row=put(links,entry.item?'a':'div','','');
+      if(entry.item) row.href='#'+entry.item.id;
+      put(row,'small','',entry.date);
+      put(row,'strong',nearest===today?'live':'',entry.title);
+    }
+  }
+  function rebuild(){
+    const now=new Date(), follow=selected===today;
+    today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/unit;
+    clearTimeout(timer);
+    timer=setTimeout(rebuild,new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+50);
+    rtl=document.documentElement.lang==='fa';
+    locale=rtl?'fa-IR':'en-GB';
+    groups=new Map([[birth,[{title:rtl?'تولد من':'I was born',date:format(birth,{dateStyle:'long'})}]],
+      [today,[{title:rtl?'امروز':'Today',date:format(today,{dateStyle:'long'})}]]]);
+    document.querySelectorAll('.resume-date,.memory-date,.work-date,time[datetime],[data-timeline-date]').forEach(node=>{
+      if(panel.contains(node)) return;
+      const item=node.closest('.resume-item,.memory-item,.work-item,article,li,[data-timeline-date]')||node.parentElement;
+      const title=item.querySelector('h4,.work-title,h3,h2,h1,h5,.title')?.textContent.trim()||item.dataset.title||item.textContent.trim();
+      const raw=node.dataset.timelineDate||node.dateTime||node.dataset.en||node.textContent;
+      const d=parseDate(raw);
+      if(!(d>=birth&&d<=today)||!title) return;
+      if(!item.id) item.id='milestone-'+(++serial);
+      if(!groups.has(d)) groups.set(d,[]);
+      if(!groups.get(d).some(e=>e.item===item)) groups.get(d).push({item,title,date:node.matches('[data-timeline-date]')?raw:node.textContent.trim()||raw});
     });
+    dates=[...groups.keys()].sort((a,b)=>a-b);
+    axis.replaceChildren();
+    axis.setAttribute('aria-valuemin',0);
+    axis.setAttribute('aria-valuemax',today-birth);
+    put(axis,'span','edge',format(birth,{dateStyle:'medium'}));
+    put(axis,'span','edge end',(rtl?'امروز · ':'Today · ')+format(today,{dateStyle:'medium'}));
+    for(let y=2004;y<=now.getFullYear();y++) put(axis,'i','','',position((Date.UTC(y,0,1)/unit-birth)/(today-birth)));
+    for(const d of dates) put(axis,'i','mark'+(d===today?' today':''),'',position((d-birth)/(today-birth)));
+    put(axis,'i','needle','');
+    draw(follow?today:selected);
   }
-  let midnight;
-  function refreshToday() {
-    const now = new Date();
-    const locale = document.documentElement.lang === 'fa' ? 'fa-IR' : 'en-GB';
-    dated.querySelector('.current .life-date').textContent = now.toLocaleDateString(locale,{dateStyle:'full'});
-    clearTimeout(midnight);
-    midnight = setTimeout(refreshToday, new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+50);
+  function seek(e){
+    const rect=axis.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width;
+    if(x*rect.width<=2 || (1-x)*rect.width<=2) return draw((x<.5)!==rtl?birth:today);
+    if(e.target.closest(".end")) return draw(today);
+    if(e.target.closest(".edge")) return draw(birth);
+    const day=birth+(rtl?1-x:x)*(today-birth);
+    const near=dates.reduce((a,b)=>Math.abs(b-day)<Math.abs(a-day)?b:a);
+    draw(Math.abs(near-day)*rect.width/(today-birth)<5?near:day);
   }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshToday()});
-  window.addEventListener('pageshow',refreshToday);
-  const icons = {
-    birth:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
-    study:'M2 9l10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6m4-2v7',
-    work:'M3 7h18v13H3ZM8 7V4h8v3M3 11q9 5 18 0m-9 1v3',
-    award:'M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10',
-    writing:'M4 16L17 3l4 4L8 20l-5 1ZM14 6l4 4M13 21h8',
-    life:'M3 5h18v14H3ZM3 16l6-6 5 5 3-3 4 4M16 8h.1',
-    now:'M5 12h14M12 5v14'
+  axis.onpointerdown=e=>{axis.setPointerCapture(e.pointerId);seek(e)};
+  axis.onpointermove=e=>{if(e.pointerType==='mouse'||axis.hasPointerCapture(e.pointerId)) seek(e)};
+  let origin,initial;
+  days.onpointerdown=e=>{days.setPointerCapture(e.pointerId);origin=e.clientX;initial=selected};
+  days.onpointermove=e=>{
+    if(days.hasPointerCapture(e.pointerId)) draw(initial+(origin-e.clientX)*(rtl?-1:1)/10);
   };
-  const text = (node, selector) => node.querySelector(selector)?.textContent.trim() || '';
-  function renderLife() {
-    const fa = document.documentElement.lang === 'fa';
-    const T = (en, persian) => fa ? persian : en;
-    const entries = [];
-    document.querySelectorAll('#resume .resume-item,#resume .memory-item,#works .work-item').forEach((item,index)=>{
-      const key = item.querySelector('[data-media]')?.dataset.media || 'entry-'+index;
-      const title = text(item,'h4,.work-title');
-      if (!title) return;
-      const channel = !!item.closest('[data-cat="channels"]');
-      const kind = channel || item.matches('.memory-item') ? 'life' :
-        item.matches('.work-item') ? 'writing' : /^(edu|course)-/.test(key) ? 'study' :
-        key.startsWith('award-') ? 'award' : 'work';
-      const date = channel ? null : item.querySelector('.resume-date,.memory-date,.work-date');
-      const english = date?.dataset.en || '';
-      const year = english.match(/\b(?:19|20)\d{2}\b/);
-      const month = english.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i);
-      const order = year ? Number(year[0])*100+(month ? 1 + ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(month[0].toLowerCase()) : 0) : 0;
-      if (!item.id) item.id = 'milestone-'+key;
-      entries.push({kind,title,order,date:date?.textContent.trim(),item,
-        note:text(item,'.resume-org,.memory-place,.publication-source')});
-    });
-    const art = document.querySelectorAll('#resume .skill-group');
-    const creative = Array.from(art || []).find(g=>g.querySelector('h4')?.dataset.en === 'Creative Skills');
-    if (creative) {
-      creative.id='milestone-creative';
-      entries.push({kind:'life',title:T('Painting, graphic design, photography and video editing','نقاشی، طراحی گرافیک، عکاسی و تدوین ویدیو'),item:creative});
-    }
-    function add(list, entry) {
-      const li = document.createElement('li');
-      const row = document.createElement(entry.item ? 'a' : 'div');
-      row.className='life-event'+(entry.kind==='now'?' current':'');
-      if (entry.item) row.href='#'+entry.item.id;
-      if (entry.date) {
-        const d=document.createElement('span'); d.className='life-date'; d.textContent=entry.date; row.append(d);
-      }
-      const icon=document.createElement('span'); icon.className='life-icon'; icon.setAttribute('aria-hidden','true');
-      icon.innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[entry.kind]+'"/></svg>';
-      const words=document.createElement('span'); words.className='life-text';
-      const title=document.createElement('strong'); title.textContent=entry.title; words.append(title);
-      if (entry.note) {
-        const note=document.createElement('small'); note.textContent=entry.note;
-        if(entry.note.startsWith('Health Science Reports')) note.style.unicodeBidi='plaintext';
-        words.append(note);
-      }
-      row.append(icon,words);li.append(row);list.append(li);
-    }
-    newer.setAttribute('aria-label',T('Newer event','رویداد جدیدتر'));
-    older.setAttribute('aria-label',T('Older event','رویداد قدیمی‌تر'));
-    dated.replaceChildren();
-    add(dated,{kind:'now',date:true,title:T('Today','امروز'),note:T('MedCardy, computer engineering and the Executive DBA program','مدکاردی، مهندسی کامپیوتر و دورهٔ Executive DBA')});
-    refreshToday();
-    entries.push({kind:'birth',order:200310,date:T('1 Oct 2003','۹ مهر ۱۳۸۲'),title:T('I was born','تولد من')});
-    entries.sort((a,b)=>(b.order||0)-(a.order||0)).forEach(entry=>add(dated,entry));
-  }
-  panel.addEventListener('click',event=>{
-    const link=event.target.closest('a.life-event');
+  days.onpointerup=e=>{
+    if(Math.abs(origin-e.clientX)<4) draw(initial+(origin-days.getBoundingClientRect().left-days.clientWidth/2)*(rtl?-1:1)/10);
+  };
+  axis.onkeydown=e=>{
+    const keys={Home:birth,End:today,ArrowLeft:selected+(rtl?1:-1),ArrowRight:selected+(rtl?-1:1),
+      PageUp:dates.find(d=>d>selected)||today,PageDown:dates.slice().reverse().find(d=>d<selected)||birth};
+    if(Object.hasOwn(keys,e.key)){e.preventDefault();draw(keys[e.key])}
+  };
+  links.onclick=e=>{
+    const link=e.target.closest('a');
     if(link && document.getElementById(link.hash.slice(1))?.closest('.work-group[hidden]'))
       document.querySelector('#works [data-filter="all"]').click();
-  });
-  const watch=new MutationObserver(renderLife);
-  for(const id of ['resume','works']) watch.observe(document.getElementById(id),{subtree:true,childList:true,characterData:true});
-  renderLife();
+  };
+  new MutationObserver(records=>{
+    if(records.some(r=>!panel.contains(r.target))) rebuild();
+  }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['datetime','data-timeline-date','data-en','data-fa']});
+  new ResizeObserver(()=>draw(selected)).observe(days);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) rebuild()});
+  window.addEventListener('pageshow',rebuild);
+  rebuild();
 })();
 </script>
 </body></html>
