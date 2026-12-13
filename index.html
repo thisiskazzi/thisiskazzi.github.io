@@ -1044,6 +1044,34 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
   .site-nav a[href="#works"] {--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203h7v7H3ZM14%203h7v7h-7ZM3%2014h7v7H3ZM14%2014h7v7h-7Z%22%2F%3E%3C%2Fsvg%3E")}
   .site-nav a[href="#contact"],.contact-link {--symbol:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%205h20v14H2ZM2%206l10%208L22%206%22%2F%3E%3C%2Fsvg%3E")}
 
+@media screen {
+  html[lang="en"] #contact .brand-row {justify-content:flex-end;width:100%}
+  .paper-links,.media-strip:has(> :is(.is-photo,.is-link)) {
+    display:grid;width:100%;min-width:0;align-items:start;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:18px
+  }
+  .paper-links {margin-block:16px 24px}
+  .paper-links a,.media-strip .media-thumb.is-link {
+    grid-column:auto;position:relative;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;gap:8px;align-self:start;aspect-ratio:1/1;width:100%;height:auto;
+    min-width:0;min-height:0;overflow:hidden;padding:10px;border-radius:11px;text-align:center
+  }
+  .paper-links svg:last-child,.media-strip .link-arrow {
+    position:absolute;top:10px;right:10px;color:#aaa;margin:0
+  }
+  .media-strip .link-copy {width:100%;flex:none;justify-items:center;gap:3px}
+  .media-strip .link-copy bdi {justify-self:center}
+  .media-strip .link-copy small {display:none}
+  .media-strip .link-art {background:none;border:0}
+  .media-strip .media-thumb.is-link .link-art img {width:30px;height:30px}
+  .paper-links img {height:30px}
+  .paper-links img[alt="DOI"] {width:34px;height:34px}
+  body.edit-mode .media-strip .media-thumb.is-link {padding:10px}
+  body.edit-mode .media-strip .link-arrow {display:none}
+}
+@media screen and (max-width:540px) {
+  .paper-links,.media-strip:has(> :is(.is-photo,.is-link)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
 @media print {.portrait {display:none}}
 </style>
 <style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style><style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style>
