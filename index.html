@@ -1055,7 +1055,7 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
   body:not(.edit-mode) .virgool-entry:has(.inline-links) .publication-source {display:none}
   .media-strip .inline-links .media-thumb.is-link,
   .paper-links a:nth-child(n),header.site .socials a,
-  .resume-org a,.work-desc a,.resume-desc a,#contact .contact-link {
+  .resume-org a,.work-desc a,.resume-desc a {
     display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;
     width:auto;max-width:100%;min-width:0;height:auto;min-height:32px;aspect-ratio:auto;
     padding:0;background:none;border:0;border-radius:0;box-shadow:none;
@@ -1073,8 +1073,8 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
   .paper-links img {height:20px}
   .paper-links img[alt="DOI"] {width:22px;height:22px}
   .paper-links svg:last-child,.inline-links .link-arrow {position:static;margin:0;color:#aaa;font:14px Arial}
-  .resume-org a::before,.work-desc a::before,#contact .contact-link::before {width:20px;height:20px;flex:none;margin:0}
-  .resume-org a::after,.work-desc a::after,.resume-desc a::after,#contact .contact-link::after {content:"↗";color:#aaa;font:14px Arial}
+  .resume-org a::before,.work-desc a::before {width:20px;height:20px;flex:none;margin:0}
+  .resume-org a::after,.work-desc a::after,.resume-desc a::after {content:"↗";color:#aaa;font:14px Arial}
   .work-desc a {direction:ltr;overflow-wrap:anywhere;vertical-align:middle}
   header.site .socials a::after {display:none}
   body.edit-mode .media-strip .inline-links .media-thumb.is-link {padding-inline-end:34px}
