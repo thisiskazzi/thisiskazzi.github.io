@@ -1147,7 +1147,7 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
     <span class="eyebrow" data-en="about" data-fa="درباره">about</span>
     <div class="about-grid">
       <h2 data-en="TL;DR" data-fa="خلاصه">TL;DR</h2>
-      <p data-en="- Iranian &amp; 23 years old.&lt;span class=&quot;study-line&quot;&gt;- Second-year computer engineering student (Islamic Azad University).&lt;/span&gt;- Medical laboratory sciences graduate (ABZUMS, 2025).&lt;br&gt;- Executive MBA course graduate (SBMU, 2024)." data-fa="- ایرانی و ۲۳ ساله.&lt;span class=&quot;study-line&quot;&gt;- دانشجوی سال دوم مهندسی کامپیوتر (دانشگاه آزاد اسلامی).&lt;/span&gt;- دانش‌آموختهٔ علوم آزمایشگاهی (علوم پزشکی البرز، ۱۴۰۴).&lt;br&gt;- دانش‌آموختهٔ دورهٔ Executive MBA (علوم پزشکی شهید بهشتی، ۱۴۰۳).">- Iranian & 23 years old.<span class="study-line">- Second-year computer engineering student (Islamic Azad University).</span>- Medical laboratory sciences graduate (ABZUMS, 2025).<br>- Executive MBA course graduate (SBMU, 2024).</p>
+      <p data-en="- Iranian &amp; &lt;span data-age contenteditable=&quot;false&quot;&gt;&lt;/span&gt;.&lt;span class=&quot;study-line&quot;&gt;- Second-year computer engineering student (Islamic Azad University).&lt;/span&gt;- Medical laboratory sciences graduate (ABZUMS, 2025).&lt;br&gt;- Executive MBA course graduate (SBMU, 2024)." data-fa="- ایرانی، &lt;span data-age contenteditable=&quot;false&quot;&gt;&lt;/span&gt;.&lt;span class=&quot;study-line&quot;&gt;- دانشجوی سال دوم مهندسی کامپیوتر (دانشگاه آزاد اسلامی).&lt;/span&gt;- دانش‌آموختهٔ علوم آزمایشگاهی (علوم پزشکی البرز، ۱۴۰۴).&lt;br&gt;- دانش‌آموختهٔ دورهٔ Executive MBA (علوم پزشکی شهید بهشتی، ۱۴۰۳).">- Iranian & <span data-age contenteditable="false"></span>.<span class="study-line">- Second-year computer engineering student (Islamic Azad University).</span>- Medical laboratory sciences graduate (ABZUMS, 2025).<br>- Executive MBA course graduate (SBMU, 2024).</p>
     </div>
   </div>
 </section>
@@ -1663,6 +1663,37 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
     }
   });
 
+  const tehranClock = new Intl.DateTimeFormat('en-GB-u-ca-gregory-nu-latn', {
+    timeZone:'Asia/Tehran', year:'numeric', month:'numeric', day:'numeric',
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+  });
+  function ageAt(now, lang) {
+    const parts = {};
+    for (const part of tehranClock.formatToParts(now)) {
+      if (part.type !== 'literal') parts[part.type] = Number(part.value);
+    }
+    // Born on the first of October, so every month completes on day one.
+    const total = (parts.year - 2003) * 12 + parts.month - 10;
+    const years = Math.floor(total / 12), months = total % 12, days = parts.day - 1;
+    const unit = (n, name) => n + ' ' + name + (n === 1 ? '' : 's');
+    const fa = n => n.toLocaleString('fa-IR');
+    const label = lang === 'fa'
+      ? fa(years) + ' سال، ' + fa(months) + ' ماه و ' + fa(days) + ' روز'
+      : unit(years,'year') + ', ' + unit(months,'month') + ' and ' + unit(days,'day') + ' old';
+    const delay = (86400 - parts.hour*3600 - parts.minute*60 - parts.second)*1000 - now.getMilliseconds() + 50;
+    return { label, delay };
+  }
+  let ageTimer;
+  function refreshAge() {
+    clearTimeout(ageTimer);
+    const age = ageAt(new Date(), root.lang);
+    const target = document.querySelector('#about [data-age]');
+    if (target && target.textContent !== age.label) target.textContent = age.label;
+    ageTimer = setTimeout(refreshAge, age.delay);
+  }
+  window.addEventListener('pageshow', refreshAge);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAge(); });
+
   window.__kazziSetLang = function(lang) {
     if (lang !== 'en') lang = 'fa';
     root.setAttribute('lang', lang);
@@ -1684,6 +1715,7 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
 
 
 
+    refreshAge();
     if (typeof window.__kazziRenderMedia === 'function') window.__kazziRenderMedia();
     if (typeof window.__kazziRefreshChips === 'function') window.__kazziRefreshChips();
   };
@@ -2094,6 +2126,7 @@ body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
     if (!el.hasAttribute('data-' + lang)) return;
 
     var clone = el.cloneNode(true);
+    clone.querySelectorAll('[data-age]').forEach(function (age) { age.textContent = ''; });
     clone.querySelectorAll('.kz-chip-del, .kz-add-chip').forEach(function(b){ b.remove(); });
     clone.querySelectorAll('[style]').forEach(function(node){ node.removeAttribute('style'); });
 
