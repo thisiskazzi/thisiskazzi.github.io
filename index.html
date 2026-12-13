@@ -1000,6 +1000,18 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
   .paper-links svg:last-child {width:14px;height:14px;opacity:.7;margin-left:3px}
   @media(max-width:380px){.paper-links a {padding:0 10px;gap:6px}}
 
+body:not(.edit-mode) :is(.resume-org,.resume-desc,.memory-text,.work-desc):empty,
+body:not(.edit-mode) .work-tags:has(>span:only-child:empty),
+body:not(.edit-mode) .skill-group:not(:has(.skill-tags > span)),
+body:not(.edit-mode) .work-group:not(:has(.work-item)),
+body:not(.edit-mode) .media-block:not(:has(.media-thumb)) {display:none}
+body:not(.edit-mode) #works:not(:has(.work-group[data-cat="audio"] .work-item)) button[data-filter="audio"] {display:none}
+body:not(.edit-mode) #works:not(:has(.work-group[data-cat="video"] .work-item)) button[data-filter="video"] {display:none}
+body:not(.edit-mode) #works:not(:has(.work-group[data-cat="visual"] .work-item)) button[data-filter="visual"] {display:none}
+body:not(.edit-mode) #works:not(:has(.work-group[data-cat="docs"] .work-item)) button[data-filter="docs"] {display:none}
+body:not(.edit-mode) #works:not(:has(.work-group[data-cat="channels"] .work-item)) button[data-filter="channels"] {display:none}
+body.edit-mode [contenteditable=true]:empty {min-height:1.6em}
+.resume-item-head h4,.resume-org,.work-title {min-width:0;overflow-wrap:anywhere}
 @media print {.portrait {display:none}}
 </style>
 <style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style><style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style>
@@ -1057,7 +1069,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
   <div class="wrap">
     <span class="eyebrow" data-en="about" data-fa="درباره">about</span>
     <div class="about-grid">
-      <h2 data-en="tldr:" data-fa="خلاصه">tldr:</h2>
+      <h2 data-en="TL;DR" data-fa="خلاصه">TL;DR</h2>
       <p data-en="- Iranian &amp; 23 years old.&lt;span class=&quot;study-line&quot;&gt;- Second-year computer engineering student (Islamic Azad University).&lt;/span&gt;- Medical laboratory sciences graduate (ABZUMS, 2025).&lt;br&gt;- MBA course graduate (SBMU, 2024)." data-fa="- ایرانی و ۲۳ ساله.&lt;span class=&quot;study-line&quot;&gt;- دانشجوی سال دوم مهندسی کامپیوتر (دانشگاه آزاد اسلامی).&lt;/span&gt;- دانش‌آموختهٔ علوم آزمایشگاهی (علوم پزشکی البرز، ۱۴۰۴).&lt;br&gt;- دانش‌آموختهٔ دورهٔ MBA (علوم پزشکی شهید بهشتی، ۱۴۰۳).">- Iranian & 23 years old.<span class="study-line">- Second-year computer engineering student (Islamic Azad University).</span>- Medical laboratory sciences graduate (ABZUMS, 2025).<br>- MBA course graduate (SBMU, 2024).</p>
     </div>
   </div>
@@ -1092,10 +1104,10 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
           <h4 data-en="Network Technical Support" data-fa="پشتیبانی فنی شبکه" class="">Network Technical Support</h4>
           <span class="resume-date" data-en="Sep 2025 – Jun 2026" data-fa="مهر ۱۴۰۴ – خرداد ۱۴۰۵">Sep 2025 – Jun 2026</span>
         </div>
-        <p class="resume-org" data-en="Afzali Textile — Tehran, Grand Bazaar" data-fa="نساجی افضلی — تهران، بازار بزرگ">Afzali Textile — Tehran, Grand Bazaar</p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Monitor network performance, uptime, and traffic anomalies.&lt;/li&gt;&lt;li&gt;Troubleshoot and resolve LAN, WAN, and Wi-Fi connectivity issues.&lt;/li&gt;&lt;li&gt;Configure, update, and maintain routers, switches, firewalls, and access points.&lt;/li&gt;&lt;li&gt;Manage user accounts, permissions, and access controls.&lt;/li&gt;&lt;li&gt;Install and terminate network cabling and hardware.&lt;/li&gt;&lt;/ul&gt;" data-fa="
+        <p class="resume-org" data-en="Afzali Textile — Tehran Grand Bazaar" data-fa="نساجی افضلی — تهران، بازار بزرگ">Afzali Textile — Tehran Grand Bazaar</p>
+        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Monitored network uptime, performance and unusual traffic.&lt;/li&gt;&lt;li&gt;Resolved LAN, WAN and Wi-Fi connectivity issues.&lt;/li&gt;&lt;li&gt;Configured and maintained routers, switches, firewalls and access points.&lt;/li&gt;&lt;li&gt;Managed user accounts and access permissions.&lt;/li&gt;&lt;li&gt;Installed network hardware and terminated cables.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;ul&gt;&lt;li&gt;پایش عملکرد شبکه، زمان در دسترس بودن و ناهنجاری‌های ترافیک.&lt;/li&gt;&lt;li&gt;عیب‌یابی و رفع مشکلات اتصال LAN، WAN و Wi-Fi.&lt;/li&gt;&lt;li&gt;پیکربندی، به‌روزرسانی و نگهداری روترها، سوئیچ‌ها، فایروال‌ها و اکسس‌پوینت‌ها.&lt;/li&gt;&lt;li&gt;مدیریت حساب‌های کاربری، دسترسی‌ها و مجوزها.&lt;/li&gt;&lt;li&gt;نصب و سرکابل‌کشی شبکه و سخت‌افزار.&lt;/li&gt;&lt;/ul&gt;
-        "><ul><li>Monitor network performance, uptime, and traffic anomalies.</li><li>Troubleshoot and resolve LAN, WAN, and Wi-Fi connectivity issues.</li><li>Configure, update, and maintain routers, switches, firewalls, and access points.</li><li>Manage user accounts, permissions, and access controls.</li><li>Install and terminate network cabling and hardware.</li></ul></div>
+        "><ul><li>Monitored network uptime, performance and unusual traffic.</li><li>Resolved LAN, WAN and Wi-Fi connectivity issues.</li><li>Configured and maintained routers, switches, firewalls and access points.</li><li>Managed user accounts and access permissions.</li><li>Installed network hardware and terminated cables.</li></ul></div>
         <div class="media-block" data-media="exp-net"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="exp-net"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1109,13 +1121,11 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="resume-item">
         <div class="resume-item-head">
-          <h4 data-en="Project Name — short tagline" data-fa="مدکاردی — هوش مصنوعی و آموزش علوم پزشکی" class="">Project Name — short tagline</h4>
+          <h4 data-en="MedCardy — AI in Medical Education" data-fa="مدکاردی — هوش مصنوعی و آموزش علوم پزشکی" class="">MedCardy — AI in Medical Education</h4>
           <span class="resume-date" data-en="2024 – Present" data-fa="۱۴۰۳ – اکنون">2024 – Present</span>
         </div>
-        <p class="resume-org" data-en="Founder — Tehran, Iran" data-fa="هم بنیان‌گذار — تهران، ایران">Founder — Tehran, Iran</p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;What problem it solves and who it's for.&lt;/li&gt;&lt;li&gt;Your specific role and main contributions.&lt;/li&gt;&lt;li&gt;Key outcome: users, revenue, downloads, or impact metric.&lt;/li&gt;&lt;/ul&gt;" data-fa="
-          &lt;ul&gt;&lt;li&gt;چه مشکلی را حل می‌کند و مخاطبش کیست.&lt;/li&gt;&lt;li&gt;نقش دقیق شما و مشارکت‌های اصلی.&lt;/li&gt;&lt;li&gt;نتیجهٔ کلیدی: تعداد کاربر، درآمد، دانلود یا شاخص اثر.&lt;/li&gt;&lt;/ul&gt;
-        "><ul><li>What problem it solves and who it's for.</li><li>Your specific role and main contributions.</li><li>Key outcome: users, revenue, downloads, or impact metric.</li></ul></div>
+        <p class="resume-org" data-en="Co-founder — Tehran, Iran" data-fa="هم‌بنیان‌گذار — تهران، ایران">Co-founder — Tehran, Iran</p>
+        <div class="resume-desc" data-en="" data-fa=""></div>
         <div class="media-block" data-media="built-1"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="built-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1128,11 +1138,11 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       <h3 data-en="Leadership &amp; Activities" data-fa="رهبری و فعالیت‌ها" class="">Leadership & Activities</h3>
 
       <div class="resume-item">
-        <div class="resume-item-head"><h4 data-en="Lead Graphic Designer" data-fa="سرپرست طراحی گرافیک" class="">Lead Graphic Designer</h4></div>
+        <div class="resume-item-head"><h4 data-en="Graphic Design Lead" data-fa="سرپرست طراحی گرافیک" class="">Graphic Design Lead</h4></div>
         <p class="resume-org"><a href="https://telegram.me/MedAISummit" target="_blank" rel="noopener">MedAI Summit</a></p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Define, establish, and enforce visual identity and brand guidelines across all projects.&lt;/li&gt;&lt;li&gt;Collaborate with marketing, product, and development teams to align design outputs with business objectives.&lt;/li&gt;&lt;li&gt;Manage project timelines, resource allocation, and workflow for the design department.&lt;/li&gt;&lt;/ul&gt;" data-fa="
+        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Developed visual identity guidelines and applied them across projects.&lt;/li&gt;&lt;li&gt;Worked with marketing, product and development teams to align designs with project goals.&lt;/li&gt;&lt;li&gt;Managed schedules, resources and the design team’s workflow.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;ul&gt;&lt;li&gt;تعریف، استقرار و اجرای هویت بصری و دستورالعمل‌های برند در تمام پروژه‌ها.&lt;/li&gt;&lt;li&gt;همکاری با تیم‌های بازاریابی، محصول و توسعه برای هم‌راستاسازی خروجی‌های طراحی با اهداف کسب‌وکار.&lt;/li&gt;&lt;li&gt;مدیریت زمان‌بندی پروژه، تخصیص منابع و جریان کاری دپارتمان طراحی.&lt;/li&gt;&lt;/ul&gt;
-        "><ul><li>Define, establish, and enforce visual identity and brand guidelines across all projects.</li><li>Collaborate with marketing, product, and development teams to align design outputs with business objectives.</li><li>Manage project timelines, resource allocation, and workflow for the design department.</li></ul></div>
+        "><ul><li>Developed visual identity guidelines and applied them across projects.</li><li>Worked with marketing, product and development teams to align designs with project goals.</li><li>Managed schedules, resources and the design team’s workflow.</li></ul></div>
         <div class="media-block" data-media="lead-gd"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="lead-gd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1141,32 +1151,31 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       <div class="resume-item">
         <div class="resume-item-head"><h4 data-en="Sponsorship Team Lead" data-fa="سرپرست اسپانسرشیپ" class="">Sponsorship Team Lead</h4></div>
         <p class="resume-org"><a href="https://telegram.me/MedAISummit" target="_blank" rel="noopener">MedAI Summit</a></p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Identify, pitch, and negotiate sponsorship agreements with prospective corporate partners and brands.&lt;/li&gt;&lt;li&gt;Develop and execute sponsorship strategies to meet organizational revenue and brand visibility goals.&lt;/li&gt;&lt;/ul&gt;" data-fa="
+        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Identified potential sponsors and negotiated sponsorship agreements.&lt;/li&gt;&lt;li&gt;Developed sponsorship plans to support revenue and brand visibility goals.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;ul&gt;&lt;li&gt;شناسایی، پیشنهاد و مذاکره قراردادهای اسپانسرشیپ با شرکای تجاری.&lt;/li&gt;&lt;li&gt;توسعه و اجرای استراتژی‌های اسپانسرشیپ برای دستیابی به اهداف درآمدی و دیده‌شدن برند.&lt;/li&gt;&lt;/ul&gt;
-        "><ul><li>Identify, pitch, and negotiate sponsorship agreements with prospective corporate partners and brands.</li><li>Develop and execute sponsorship strategies to meet organizational revenue and brand visibility goals.</li></ul></div>
+        "><ul><li>Identified potential sponsors and negotiated sponsorship agreements.</li><li>Developed sponsorship plans to support revenue and brand visibility goals.</li></ul></div>
         <div class="media-block" data-media="lead-spon"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="lead-spon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
       </div>
 
       <div class="resume-item">
-        <div class="resume-item-head"><h4 data-en="Event Host / Presenter" data-fa="مجری رویداد روز پروژه ها" class="">Event Host / Presenter</h4></div>
+        <div class="resume-item-head"><h4 data-en="Host, Project Day" data-fa="مجری رویداد روز پروژه ها" class="">Host, Project Day</h4></div>
         <p class="resume-org"><a href="https://telegram.me/AbzumsAI" target="_blank" rel="noopener">ABZUMS AI</a>&nbsp;</p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Prepare, adapt, and deliver scripts, introductions, and transitions for live or recorded events.&lt;/li&gt;&lt;li&gt;Engage the audience and maintain the appropriate energy and tone throughout the event.&lt;/li&gt;&lt;li&gt;Facilitate Q&amp;A sessions, interviews, or panel discussions as required by the event format.&lt;/li&gt;&lt;/ul&gt;" data-fa="
+        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Engaged the audience throughout the event.&lt;/li&gt;&lt;li&gt;Moderated Q&amp;A sessions and panel discussions.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;div&gt;&lt;ul&gt;&lt;li&gt;تعامل با مخاطب و حفظ انرژی و لحن مناسب در طول رویداد.&lt;/li&gt;&lt;li&gt;مدیریت جلسات پرسش و پاسخ، مصاحبه‌ها یا پنل‌ها مطابق با قالب رویداد.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
-        "><ul><li>Prepare, adapt, and deliver scripts, introductions, and transitions for live or recorded events.</li><li>Engage the audience and maintain the appropriate energy and tone throughout the event.</li><li>Facilitate Q&A sessions, interviews, or panel discussions as required by the event format.</li></ul></div>
-        </div>
+        "><ul><li>Engaged the audience throughout the event.</li><li>Moderated Q&amp;A sessions and panel discussions.</li></ul></div>
         <div class="media-block" data-media="lead-host-ai"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="lead-host-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
       </div>
 
       <div class="resume-item">
-        <div class="resume-item-head"><h4 data-en="Event Host / Presenter" data-fa="مجری رویداد گرامیداشت هفته پژوهش" class="">Event Host / Presenter</h4></div>
-        <p class="resume-org"><span data-en="Organization: " data-fa="سازمان: ">Organization: </span></p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Prepare, adapt, and deliver scripts, introductions, and transitions for live or recorded events.&lt;/li&gt;&lt;li&gt;Engage the audience and maintain the appropriate energy and tone throughout the event.&lt;/li&gt;&lt;li&gt;Facilitate Q&amp;A sessions, interviews, or panel discussions as required by the event format.&lt;/li&gt;&lt;/ul&gt;" data-fa="
+        <div class="resume-item-head"><h4 data-en="Host, Research Week Celebration" data-fa="مجری رویداد گرامیداشت هفته پژوهش" class="">Host, Research Week Celebration</h4></div>
+        <p class="resume-org" data-en="" data-fa=""></p>
+        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Hosted the event and delivered a talk.&lt;/li&gt;&lt;li&gt;Kept the audience engaged throughout the program.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;ul&gt;&lt;li&gt;مدیریت رویداد و سخنرانی&lt;/li&gt;&lt;li&gt;تعامل با مخاطب و حفظ انرژی و لحن مناسب در طول رویداد.&lt;/li&gt;&lt;/ul&gt;
-        "><ul><li>Prepare, adapt, and deliver scripts, introductions, and transitions for live or recorded events.</li><li>Engage the audience and maintain the appropriate energy and tone throughout the event.</li><li>Facilitate Q&A sessions, interviews, or panel discussions as required by the event format.</li></ul></div>
+        "><ul><li>Hosted the event and delivered a talk.</li><li>Kept the audience engaged throughout the program.</li></ul></div>
         <div class="media-block" data-media="lead-host-abz"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="lead-host-abz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1174,39 +1183,38 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="resume-item">
         <div class="resume-item-head"><h4 data-en="Executive Team Lead" data-fa="سرپرست تیم اجرایی" class="">Executive Team Lead</h4></div>
-        <p class="resume-org" data-en="Organization: 5th International and 12th National Congress of Parasitology &amp; Parasitic Diseases of Iran (NICOPA XII)" data-fa="پنجمین کنگره بین‌المللی و دوازدهمین کنگره ملی انگل‌شناسی و بیماری‌های انگلی ایران (NICOPA XII)">Organization: 5th International and 12th National Congress of Parasitology & Parasitic Diseases of Iran (NICOPA XII)</p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Oversee daily operational workflows to ensure alignment with organizational objectives.&lt;/li&gt;&lt;li&gt;Supervise, train, and evaluate team members to maintain performance and quality standards.&lt;/li&gt;&lt;li&gt;Manage staff scheduling, payroll administration, and resource allocation.&lt;/li&gt;&lt;/ul&gt;" data-fa="
+        <p class="resume-org" data-en="5th International and 12th National Congress of Parasitology and Parasitic Diseases of Iran (NICOPA XII)" data-fa="پنجمین کنگره بین‌المللی و دوازدهمین کنگره ملی انگل‌شناسی و بیماری‌های انگلی ایران (NICOPA XII)">5th International and 12th National Congress of Parasitology and Parasitic Diseases of Iran (NICOPA XII)</p>
+        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Supervised, trained and evaluated team members.&lt;/li&gt;&lt;li&gt;Coordinated staff schedules and assigned tasks.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;div&gt;&lt;ul&gt;&lt;li&gt;سرپرستی، آموزش و ارزیابی اعضای تیم برای حفظ استانداردهای عملکرد و کیفیت.&lt;/li&gt;&lt;li&gt;مدیریت زمان‌بندی کارکنان و وظایف.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
-        "><ul><li>Oversee daily operational workflows to ensure alignment with organizational objectives.</li><li>Supervise, train, and evaluate team members to maintain performance and quality standards.</li><li>Manage staff scheduling, payroll administration, and resource allocation.</li></ul></div>
-        </div>
+        "><ul><li>Supervised, trained and evaluated team members.</li><li>Coordinated staff schedules and assigned tasks.</li></ul></div>
         <div class="media-block" data-media="lead-exec"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="lead-exec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
       </div>
 
       <div class="resume-item">
-        <div class="resume-item-head"><h4 data-en="Website Developer Intern" data-fa="کارآموز توسعه وب" class="">Website Developer Intern</h4></div>
-        <p class="resume-org"><span data-en="Organization: " data-fa="سازمان: ">Organization: </span></p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Assist in writing, testing, and debugging code for web applications using HTML, CSS, JavaScript, and relevant frameworks.&lt;/li&gt;&lt;li&gt;Collaborate with senior developers and designers to implement UI/UX designs and functional features.&lt;/li&gt;&lt;/ul&gt;" data-fa="
+        <div class="resume-item-head"><h4 data-en="Web Development Intern" data-fa="کارآموز توسعه وب" class="">Web Development Intern</h4></div>
+        <p class="resume-org" data-en="" data-fa=""></p>
+        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Helped develop, test and debug web applications using HTML, CSS and JavaScript.&lt;/li&gt;&lt;li&gt;Worked with senior developers and designers to implement interfaces and features.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;ul&gt;&lt;li&gt;کمک در نوشتن، تست و رفع اشکال کد برای اپلیکیشن‌های وب با HTML، CSS، JavaScript و فریم‌ورک‌های مرتبط.&lt;/li&gt;&lt;li&gt;همکاری با توسعه‌دهندگان ارشد و طراحان برای پیاده‌سازی طرح‌های UI/UX و ویژگی‌های عملکردی.&lt;/li&gt;&lt;/ul&gt;
-        "><ul><li>Assist in writing, testing, and debugging code for web applications using HTML, CSS, JavaScript, and relevant frameworks.</li><li>Collaborate with senior developers and designers to implement UI/UX designs and functional features.</li></ul></div>
+        "><ul><li>Helped develop, test and debug web applications using HTML, CSS and JavaScript.</li><li>Worked with senior developers and designers to implement interfaces and features.</li></ul></div>
         <div class="media-block" data-media="lead-web"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="lead-web"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
       </div>
-    <div class="resume-item"><div class="resume-item-head"><h4 class="" data-en="New item" data-fa="سرپرست تیم گرافیک">New item</h4><span class="resume-date" data-en="2024–2025" data-fa="۱۴۰۳">2024–2025</span></div><p class="resume-org" data-en="Organization / Location" data-fa="پنجمین کنگره بین‌المللی و دوازدهمین کنگره ملی انگل‌شناسی و بیماری‌های انگلی ایران (NICOPA XII)">Organization / Location</p><div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Description…&lt;/li&gt;&lt;/ul&gt;" data-fa="&lt;ul&gt;&lt;li&gt;توضیحات…&lt;/li&gt;&lt;/ul&gt;"><ul><li>Description…</li></ul></div><div class="media-block" data-media="new-1789888125249-5"><div class="media-strip"></div><button type="button" class="media-add" data-add="new-1789888125249-5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button></div></div></div>
+    <div class="resume-item"><div class="resume-item-head"><h4 class="" data-en="Graphic Design Team Lead" data-fa="سرپرست تیم گرافیک">Graphic Design Team Lead</h4><span class="resume-date" data-en="2024–2025" data-fa="۱۴۰۳">2024–2025</span></div><p class="resume-org" data-en="5th International and 12th National Congress of Parasitology and Parasitic Diseases of Iran (NICOPA XII)" data-fa="پنجمین کنگره بین‌المللی و دوازدهمین کنگره ملی انگل‌شناسی و بیماری‌های انگلی ایران (NICOPA XII)">5th International and 12th National Congress of Parasitology and Parasitic Diseases of Iran (NICOPA XII)</p><div class="resume-desc" data-en="" data-fa=""></div><div class="media-block" data-media="new-1789888125249-5"><div class="media-strip"></div><button type="button" class="media-add" data-add="new-1789888125249-5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button></div></div></div>
 
     <!-- ===== Funds & Awards ===== -->
     <div class="resume-block">
-      <h3 data-en="Funds &amp; Awards" data-fa="فاندها و جوایز" class="">Funds & Awards</h3>
+      <h3 data-en="Awards" data-fa="جوایز" class="">Awards</h3>
 
       <div class="resume-item">
         <div class="resume-item-head">
-          <h4 data-en="Best Poster Award" data-fa="سخنران برتر رویداد مینی لکچر" class="">Best Poster Award</h4>
+          <h4 data-en="Best Speaker, Mini-Lecture Event" data-fa="سخنران برتر رویداد مینی لکچر" class="">Best Speaker, Mini-Lecture Event</h4>
           <span class="resume-date" data-en="2024" data-fa="۱۴۰۳">2024</span>
         </div>
-        <p class="resume-org" data-en="5th International Congress of Parasitology &amp; Parasitic Diseases of Iran" data-fa="رویداد مینی لکچر، دانشگاه علوم پزشکی البرز">5th International Congress of Parasitology & Parasitic Diseases of Iran</p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Awarded to cover travel and accommodation for presenting research at the congress.&lt;/li&gt;&lt;li&gt;Selected based on the scientific merit of the submitted abstract.&lt;/li&gt;&lt;/ul&gt;" data-fa=""><ul><li>Awarded to cover travel and accommodation for presenting research at the congress.</li><li>Selected based on the scientific merit of the submitted abstract.</li></ul></div>
+        <p class="resume-org" data-en="Alborz University of Medical Sciences" data-fa="رویداد مینی لکچر، دانشگاه علوم پزشکی البرز">Alborz University of Medical Sciences</p>
+        <div class="resume-desc" data-en="" data-fa=""></div>
         <div class="media-block" data-media="award-1"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="award-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1214,11 +1222,11 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="resume-item">
         <div class="resume-item-head">
-          <h4 data-en="Best Poster Award" data-fa="سخنران برتر سمپوزیوم هوش مصنوعی" class="">Best Poster Award</h4>
+          <h4 data-en="Best Speaker, AI Symposium" data-fa="سخنران برتر سمپوزیوم هوش مصنوعی" class="">Best Speaker, AI Symposium</h4>
           <span class="resume-date" data-en="2024" data-fa="۱۴۰۳">2024</span>
         </div>
-        <p class="resume-org" data-en="MedAI Summit — Tehran, Iran" data-fa="اولین سمپوزیوم هوش مصنوعی در پزشکی، دانشگاه علوم پزشکی البرز">MedAI Summit — Tehran, Iran</p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Recognized for the poster design and presentation on AI in medical education.&lt;/li&gt;&lt;/ul&gt;" data-fa=""><ul><li>Recognized for the poster design and presentation on AI in medical education.</li></ul></div>
+        <p class="resume-org" data-en="First Symposium on Artificial Intelligence in Medicine, Alborz University of Medical Sciences" data-fa="اولین سمپوزیوم هوش مصنوعی در پزشکی، دانشگاه علوم پزشکی البرز">First Symposium on Artificial Intelligence in Medicine, Alborz University of Medical Sciences</p>
+        <div class="resume-desc" data-en="" data-fa=""></div>
         <div class="media-block" data-media="award-2"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="award-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1226,11 +1234,11 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="resume-item">
         <div class="resume-item-head">
-          <h4 data-en="Research Fund — project title" data-fa="مقام دوم مسابقه کارآفرینی جرقه" class="">Research Fund — project title</h4>
+          <h4 data-en="Second Place, Jargheh Entrepreneurship Competition" data-fa="مقام دوم مسابقه کارآفرینی جرقه" class="">Second Place, Jargheh Entrepreneurship Competition</h4>
           <span class="resume-date" data-en="2023" data-fa="۱۴۰۲">2023</span>
         </div>
-        <p class="resume-org" data-en="Funding body — Location" data-fa="رویداد جرقه، دانشگاه علوم پزشکی البرز">Funding body — Location</p>
-        <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Amount received and what it funded.&lt;/li&gt;&lt;li&gt;Outcome or deliverable of the funded project.&lt;/li&gt;&lt;/ul&gt;" data-fa=""><ul><li>Amount received and what it funded.</li><li>Outcome or deliverable of the funded project.</li></ul></div>
+        <p class="resume-org" data-en="Alborz University of Medical Sciences" data-fa="رویداد جرقه، دانشگاه علوم پزشکی البرز">Alborz University of Medical Sciences</p>
+        <div class="resume-desc" data-en="" data-fa=""></div>
         <div class="media-block" data-media="award-3"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="award-3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1243,7 +1251,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="resume-item">
         <div class="resume-item-head">
-          <h4 data-en="Bachelor of Computer Engineering" data-fa="کارشناسی مهندسی کامپیوتر" class="">Bachelor of Computer Engineering</h4>
+          <h4 data-en="Bachelor’s Degree in Computer Engineering" data-fa="کارشناسی مهندسی کامپیوتر" class="">Bachelor’s Degree in Computer Engineering</h4>
           <span class="resume-date" data-en="2025–Present" data-fa="۱۴۰۴–اکنون">2025–Present</span>
         </div>
         <p class="resume-org" data-en="Islamic Azad University" data-fa="دانشگاه آزاد اسلامی">Islamic Azad University</p>
@@ -1254,7 +1262,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="resume-item">
         <div class="resume-item-head">
-          <h4 data-en="Bachelor of Laboratory Medical Sciences" data-fa="کارشناسی علوم آزمایشگاهی" class="">Bachelor of Laboratory Medical Sciences</h4>
+          <h4 data-en="Bachelor’s Degree in Medical Laboratory Sciences" data-fa="کارشناسی علوم آزمایشگاهی" class="">Bachelor’s Degree in Medical Laboratory Sciences</h4>
           <span class="resume-date" data-en="2022–2025" data-fa="۱۴۰۱–۱۴۰۴">2022–2025</span>
         </div>
         <p class="resume-org" data-en="Alborz University of Medical Sciences" data-fa="دانشگاه علوم پزشکی البرز">Alborz University of Medical Sciences</p>
@@ -1272,7 +1280,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
           <h4 data-en="DBA Course" data-fa="دوره DBA" class="">DBA Course</h4>
           <span class="resume-date" data-en="2025–Present" data-fa="۱۴۰۴–اکنون">2025–Present</span>
         </div>
-        <p class="resume-org" data-en="Tehran University" data-fa="دانشگاه تهران">Tehran University</p>
+        <p class="resume-org" data-en="University of Tehran" data-fa="دانشگاه تهران">University of Tehran</p>
         <div class="media-block" data-media="course-1"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="course-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1295,38 +1303,38 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="skills-grid">
         <div class="skill-group">
-          <h4 data-en="Hard Skills" data-fa="مهارت‌های تخصصی" class="">Hard Skills</h4>
+          <h4 data-en="Technical Skills" data-fa="مهارت‌های تخصصی" class="">Technical Skills</h4>
           <div class="skill-tags">
             <span data-en="Python — Basic" data-fa="پایتون — مقدماتی" class="">Python — Basic</span>
-            <span data-en="Photoshop — Upper-intermediate" data-fa="فتوشاپ — بالاتر از متوسط" class="">Photoshop — Upper-intermediate</span>
-            <span data-en="Premiere Pro — Basics" data-fa="پریمیر — مقدماتی" class="">Premiere Pro — Basics</span>
-            <span data-en="Deep Learning — Basics" data-fa="یادگیری عمیق — مقدماتی" class="">Deep Learning — Basics</span>
-            <span data-en="Machine Learning — Basics" data-fa="یادگیری ماشین — مقدماتی" class="">Machine Learning — Basics</span>
-            <span data-en="Prompt Engineering — Basics" data-fa="مهندسی پرامپت — مقدماتی" class="">Prompt Engineering — Basics</span>
-            <span data-en="Project Management — Basics" data-fa="مدیریت پروژه — مقدماتی" class="">Project Management — Basics</span>
-            <span data-en="Computer Science — Basics" data-fa="علوم کامپیوتر — مقدماتی" class="">Computer Science — Basics</span>
-            <span data-en="Network+ — Basics" data-fa="Network+ — مقدماتی" class="">Network+ — Basics</span>
+            <span data-en="Photoshop — Upper-Intermediate" data-fa="فتوشاپ — بالاتر از متوسط" class="">Photoshop — Upper-Intermediate</span>
+            <span data-en="Premiere Pro — Basic" data-fa="پریمیر — مقدماتی" class="">Premiere Pro — Basic</span>
+            <span data-en="Deep Learning — Basic" data-fa="یادگیری عمیق — مقدماتی" class="">Deep Learning — Basic</span>
+            <span data-en="Machine Learning — Basic" data-fa="یادگیری ماشین — مقدماتی" class="">Machine Learning — Basic</span>
+            <span data-en="Prompt Engineering — Basic" data-fa="مهندسی پرامپت — مقدماتی" class="">Prompt Engineering — Basic</span>
+            <span data-en="Project Management — Basic" data-fa="مدیریت پروژه — مقدماتی" class="">Project Management — Basic</span>
+            <span data-en="Computer Science — Basic" data-fa="علوم کامپیوتر — مقدماتی" class="">Computer Science — Basic</span>
+            <span data-en="Network+ — Basic" data-fa="Network+ — مقدماتی" class="">Network+ — Basic</span>
           </div>
         </div>
 
         <div class="skill-group">
           <h4 data-en="Soft Skills" data-fa="مهارت‌های نرم" class="">Soft Skills</h4>
           <div class="skill-tags">
-            <span data-en="Leadership — Basics" data-fa="رهبری — مقدماتی" class="">Leadership — Basics</span>
-            <span data-en="Human Centered Skills (Flexibility, resilience) — Basics" data-fa="مهارت‌های انسان‌محور (انعطاف‌پذیری، تاب‌آوری) — مقدماتی" class="">Human Centered Skills (Flexibility, resilience) — Basics</span>
-            <span data-en="Writing — Basics" data-fa="نویسندگی — مقدماتی" class="">Writing — Basics</span>
-            <span data-en="Entrepreneurship — Basics" data-fa="کارآفرینی — مقدماتی" class="">Entrepreneurship — Basics</span>
+            <span data-en="Leadership — Basic" data-fa="رهبری — مقدماتی" class="">Leadership — Basic</span>
+            <span data-en="Interpersonal Skills (Adaptability and Resilience) — Basic" data-fa="مهارت‌های انسان‌محور (انعطاف‌پذیری، تاب‌آوری) — مقدماتی" class="">Interpersonal Skills (Adaptability and Resilience) — Basic</span>
+            <span data-en="Writing — Basic" data-fa="نویسندگی — مقدماتی" class="">Writing — Basic</span>
+            <span data-en="Entrepreneurship — Basic" data-fa="کارآفرینی — مقدماتی" class="">Entrepreneurship — Basic</span>
           </div>
         </div>
 
         <div class="skill-group">
-          <h4 data-en="Artistic" data-fa="هنری" class="">Artistic</h4>
+          <h4 data-en="Creative Skills" data-fa="هنری" class="">Creative Skills</h4>
           <div class="skill-tags">
             <span data-en="Painting — Intermediate" data-fa="نقاشی — متوسط" class="">Painting — Intermediate</span>
-            <span data-en="Graphic Design — Upper-intermediate" data-fa="طراحی گرافیک — بالاتر از متوسط" class="">Graphic Design — Upper-intermediate</span>
-            <span data-en="Visual Identity — Basics" data-fa="هویت بصری — مقدماتی" class="">Visual Identity — Basics</span>
-            <span data-en="Photography — Basics" data-fa="عکاسی — مقدماتی" class="">Photography — Basics</span>
-            <span data-en="Video Editing — Basics" data-fa="تدوین ویدیو — مقدماتی" class="">Video Editing — Basics</span>
+            <span data-en="Graphic Design — Upper-Intermediate" data-fa="طراحی گرافیک — بالاتر از متوسط" class="">Graphic Design — Upper-Intermediate</span>
+            <span data-en="Visual Identity — Basic" data-fa="هویت بصری — مقدماتی" class="">Visual Identity — Basic</span>
+            <span data-en="Photography — Basic" data-fa="عکاسی — مقدماتی" class="">Photography — Basic</span>
+            <span data-en="Video Editing — Basic" data-fa="تدوین ویدیو — مقدماتی" class="">Video Editing — Basic</span>
           </div>
         </div>
 
@@ -1357,7 +1365,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       
 
       
-    <div class="memory-item"><div class="memory-head"><h4 class="" data-en="New memory" data-fa="شب قبل از پنجمین کنگره بین المللی انگل شناسی ایران">New memory</h4><span class="memory-date" data-en="2024–2025" data-fa="۱۴۰۳">2024–2025</span></div><p class="memory-place" data-en="Place" data-fa="دانشگاه علوم پزشکی البرز">Place</p><div class="memory-text" data-en="&lt;p&gt;Write the memory here…&lt;/p&gt;" data-fa="&lt;p&gt;خاطره را اینجا بنویس…&lt;/p&gt;"><p>Write the memory here…</p></div><div class="media-block" data-media="new-1789887634951-163"><div class="media-strip"></div><button type="button" class="media-add" data-add="new-1789887634951-163"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button></div></div></div>
+    <div class="memory-item"><div class="memory-head"><h4 class="" data-en="The Night Before the 5th International Congress of Parasitology in Iran" data-fa="شب قبل از پنجمین کنگره بین المللی انگل شناسی ایران">The Night Before the 5th International Congress of Parasitology in Iran</h4><span class="memory-date" data-en="2024–2025" data-fa="۱۴۰۳">2024–2025</span></div><p class="memory-place" data-en="Alborz University of Medical Sciences" data-fa="دانشگاه علوم پزشکی البرز">Alborz University of Medical Sciences</p><div class="memory-text" data-en="" data-fa=""></div><div class="media-block" data-media="new-1789887634951-163"><div class="media-strip"></div><button type="button" class="media-add" data-add="new-1789887634951-163"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button></div></div></div>
     <!-- ===== /Memories ===== -->
 
   </div>
@@ -1371,7 +1379,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="work-filters" role="group" aria-label="Filter works">
       <button type="button" data-filter="all" aria-pressed="true" data-en="All" data-fa="همه">All</button>
       <button type="button" data-filter="video" aria-pressed="false" data-en="Video" data-fa="ویدیو">Video</button>
-      <button type="button" data-filter="docs" aria-pressed="false" data-en="Docs" data-fa="مستندات">Docs</button>
+      <button type="button" data-filter="docs" aria-pressed="false" data-en="Publications" data-fa="مستندات">Publications</button>
       <button type="button" data-filter="audio" aria-pressed="false" data-en="Audio" data-fa="صوتی">Audio</button>
       <button type="button" data-filter="visual" aria-pressed="false" data-en="Visual" data-fa="تصویری">Visual</button>
       <button type="button" data-filter="channels" aria-pressed="false" data-en="Channels" data-fa="کانال‌ها">Channels</button>
@@ -1383,7 +1391,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     </div>
 
     <div class="work-group" data-cat="docs">
-      <h3 data-en="Docs — Papers &amp; Books" data-fa="مستندات — مقاله و کتاب" class="">Docs — Papers & Books</h3>
+      <h3 data-en="Articles and Books" data-fa="مستندات — مقاله و کتاب" class="">Articles and Books</h3>
       <div class="work-item">
         <div class="work-item-head">
           <p class="work-title" data-en="The Emerging Role of Honokiol in Leukemia Therapy: Focus on Mechanisms and Evidence: A Narrative Review" data-fa="نقش نوظهور هونوکیول در درمان لوسمی با تمرکز بر سازوکارها و شواهد؛ مروری روایتی">The Emerging Role of Honokiol in Leukemia Therapy: Focus on Mechanisms and Evidence: A Narrative Review</p>
@@ -1400,7 +1408,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       
 
       
-    <div class="work-item"><div class="work-item-head"><p class="work-title" data-en="Business Management Courses: Yes or No?" data-fa="دوره‌های مدیریت کسب‌وکار؛ آری یا خیر؟">Business Management Courses: Yes or No?</p><span class="work-date" data-en="2024–2025" data-fa="۱۴۰۳">2024–2025</span></div><p class="work-desc" data-en="Description…" data-fa="توضیحات…">Description…</p><div class="work-tags"><span class="" data-en="tag" data-fa="تگ">tag</span></div><div class="media-block" data-media="new-1789887767598-499"><div class="media-strip"></div><button type="button" class="media-add" data-add="new-1789887767598-499"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button></div></div></div>
+    <div class="work-item"><div class="work-item-head"><p class="work-title" data-en="Business Management Courses: Yes or No?" data-fa="دوره‌های مدیریت کسب‌وکار؛ آری یا خیر؟">Business Management Courses: Yes or No?</p><span class="work-date" data-en="2024–2025" data-fa="۱۴۰۳">2024–2025</span></div><p class="work-desc" data-en="" data-fa=""></p><div class="work-tags"><span class="" data-en="" data-fa=""></span></div><div class="media-block" data-media="new-1789887767598-499"><div class="media-strip"></div><button type="button" class="media-add" data-add="new-1789887767598-499"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button></div></div></div>
 
     <div class="work-group" data-cat="audio">
       <h3 data-en="Audio — Podcast" data-fa="صوتی — پادکست" class="">Audio — Podcast</h3>
@@ -1420,7 +1428,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       <div class="work-item">
         <div class="work-item-head">
           <p class="work-title" data-en="Telegram — @KazziWorks" data-fa="تلگرام — KazziWorks@">Telegram — @KazziWorks</p>
-          <span class="work-date" data-en="Mixed" data-fa="ترکیبی">Mixed</span>
+          <span class="work-date" data-en="Updates" data-fa="ترکیبی">Updates</span>
         </div>
         <p class="work-desc" data-en="Main channel for posts, files, and updates. &lt;a href='https://t.me/KazziWorks' target='_blank' rel='noopener'&gt;t.me/KazziWorks&lt;/a&gt;" data-fa="کانال اصلی برای پست‌ها، فایل‌ها و به‌روزرسانی‌ها. &lt;a href=&quot;https://t.me/KazziWorks&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;t.me/KazziWorks&lt;/a&gt;">Main channel for posts, files, and updates. <a href='https://t.me/KazziWorks' target='_blank' rel='noopener'>t.me/KazziWorks</a></p>
         <div class="media-block" data-media="work-ch-tg"><div class="media-strip"></div>
@@ -1467,7 +1475,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
 <section id="contact">
   <div class="wrap">
-    <span class="eyebrow" data-en="get in touch" data-fa="ارتباط">get in touch</span>
+    <span class="eyebrow" data-en="Get in touch" data-fa="ارتباط">Get in touch</span>
     <h2 data-en="Let's work together" data-fa="برای همکاری در ارتباط باشید" class="">Let's work together</h2>
     <a class="contact-link" href="mailto:kazemi.mh@outlook.com">kazemi.mh@outlook.com</a>
 
