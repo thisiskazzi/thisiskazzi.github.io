@@ -897,6 +897,33 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
   .eyebrow::before {box-shadow:0 0 7px #ffffff44}
   section:not(.hero) {border-top-color:#ffffff1F}
 }
+
+  #about .about-grid {grid-template-columns:1fr;gap:12px}
+  #about .about-grid p {max-width:100%;min-width:0;border:0;padding:0;container-type:inline-size}
+  #about .study-line {display:block;white-space:nowrap;overflow-x:auto;font-size:min(1em,3.18cqw);scrollbar-width:thin}
+  [lang=fa] #about .study-line {font-size:min(1em,3.5cqw)}
+  [lang=en] #about .study-line {font-family:Arial,sans-serif;letter-spacing:-.02em}
+  @media(max-width:600px){#about p {font-size:clamp(12px,3.5vw,16px)}}
+  .resume-org a {text-decoration:underline;text-underline-offset:4px}
+  .media-strip .media-thumb.is-link {
+    width:min(100%,480px);display:flex;gap:14px;align-items:center;
+    padding:12px;border:1px solid #333;border-radius:12px;background:#0c0c0c;
+    text-align:start;overflow:visible
+  }
+  .media-strip .media-thumb.is-link:hover,.media-strip .media-thumb.is-link:focus-visible {border-color:#888;background:#151515}
+  .link-art {flex:none;display:grid;place-items:center;width:clamp(46px,12vw,68px);aspect-ratio:1;border-radius:8px;
+    background:radial-gradient(circle,#ffffff26 1px,transparent 1.2px) 0 0/7px 7px,#202020;color:white;font:700 22px Arial}
+  .link-copy {display:grid;gap:4px;min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.55}
+  .link-copy strong {font-size:15px}
+  .link-copy small {font-size:12px;color:#ccc}
+  .link-copy bdi {font:12px/1.5 Arial;color:#aaa;justify-self:start}
+  .link-arrow {font-size:18px;color:#ccc;flex:none}
+  .media-thumb:has(>img) .mt-name,.mv-bar:has(.mv-name:empty) .mv-name {display:none}
+  a[data-destination] {position:relative}
+  a[data-destination]:is(:hover,:focus-visible)::after {content:attr(data-destination);position:absolute;z-index:6;top:calc(100% + 6px);inset-inline-start:0;
+    padding:8px 12px;color:white;background:#151515;border:1px solid #444;border-radius:8px;font:13px/1.5 Arial;direction:ltr;unicode-bidi:isolate;width:max-content;max-width:min(65vw,260px);overflow-wrap:anywhere;pointer-events:none}
+  .header-right a[data-destination]::after {left:auto;right:0}
+
 @media print {.portrait {display:none}}
 </style>
 <style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style><style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style>
@@ -955,7 +982,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <span class="eyebrow" data-en="about" data-fa="درباره">درباره</span>
     <div class="about-grid">
       <h2 data-en="tldr:" data-fa="خلاصه">خلاصه</h2>
-      <p data-en="- Iranian &amp; 23 years old.&lt;br&gt;- Second-year computer engineering student (Islamic Azad University).&lt;br&gt;- Medical laboratory sciences graduate (ABZUMS, 2025).&lt;br&gt;- MBA course graduate (SBMU, 2024)." data-fa="- ایرانی و ۲۳ ساله.&lt;br&gt;- دانشجوی سال دوم مهندسی کامپیوتر (دانشگاه آزاد اسلامی).&lt;br&gt;- دانش‌آموختهٔ علوم آزمایشگاهی (علوم پزشکی البرز، ۲۰۲۵).&lt;br&gt;- دانش‌آموختهٔ دورهٔ MBA (علوم پزشکی شهید بهشتی، ۲۰۲۴).">- ایرانی و ۲۳ ساله.<br>- دانشجوی سال دوم مهندسی کامپیوتر (دانشگاه آزاد اسلامی).<br>- دانش‌آموختهٔ علوم آزمایشگاهی (علوم پزشکی البرز، ۲۰۲۵).<br>- دانش‌آموختهٔ دورهٔ MBA (علوم پزشکی شهید بهشتی، ۲۰۲۴).</p>
+      <p data-en="- Iranian &amp; 23 years old.&lt;span class=&quot;study-line&quot;&gt;- Second-year computer engineering student (Islamic Azad University).&lt;/span&gt;- Medical laboratory sciences graduate (ABZUMS, 2025).&lt;br&gt;- MBA course graduate (SBMU, 2024)." data-fa="- ایرانی و ۲۳ ساله.&lt;span class=&quot;study-line&quot;&gt;- دانشجوی سال دوم مهندسی کامپیوتر (دانشگاه آزاد اسلامی).&lt;/span&gt;- دانش‌آموختهٔ علوم آزمایشگاهی (علوم پزشکی البرز، ۲۰۲۵).&lt;br&gt;- دانش‌آموختهٔ دورهٔ MBA (علوم پزشکی شهید بهشتی، ۲۰۲۴).">- ایرانی و ۲۳ ساله.<span class="study-line">- دانشجوی سال دوم مهندسی کامپیوتر (دانشگاه آزاد اسلامی).</span>- دانش‌آموختهٔ علوم آزمایشگاهی (علوم پزشکی البرز، ۲۰۲۵).<br>- دانش‌آموختهٔ دورهٔ MBA (علوم پزشکی شهید بهشتی، ۲۰۲۴).</p>
     </div>
   </div>
 </section>
@@ -1017,7 +1044,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="resume-item">
         <div class="resume-item-head"><h4 data-en="Lead Graphic Designer" data-fa="سرپرست طراحی گرافیک" class="">سرپرست طراحی گرافیک</h4></div>
-        <p class="resume-org"><a href="https://telegram.me/MedAISummit" target="_blank" rel="noopener">M</a>edAI Summit</p>
+        <p class="resume-org"><a href="https://telegram.me/MedAISummit" target="_blank" rel="noopener">MedAI Summit</a></p>
         <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Define, establish, and enforce visual identity and brand guidelines across all projects.&lt;/li&gt;&lt;li&gt;Collaborate with marketing, product, and development teams to align design outputs with business objectives.&lt;/li&gt;&lt;li&gt;Manage project timelines, resource allocation, and workflow for the design department.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;ul&gt;&lt;li&gt;تعریف، استقرار و اجرای هویت بصری و دستورالعمل‌های برند در تمام پروژه‌ها.&lt;/li&gt;&lt;li&gt;همکاری با تیم‌های بازاریابی، محصول و توسعه برای هم‌راستاسازی خروجی‌های طراحی با اهداف کسب‌وکار.&lt;/li&gt;&lt;li&gt;مدیریت زمان‌بندی پروژه، تخصیص منابع و جریان کاری دپارتمان طراحی.&lt;/li&gt;&lt;/ul&gt;
         ">
@@ -1030,7 +1057,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
       <div class="resume-item">
         <div class="resume-item-head"><h4 data-en="Sponsorship Team Lead" data-fa="سرپرست اسپانسرشیپ" class="">سرپرست اسپانسرشیپ</h4></div>
-        <p class="resume-org"><a href="https://telegram.me/MedAISummit" target="_blank" rel="noopener" style="text-decoration: underline rgb(42, 45, 50);">M</a>edAI Summit</p>
+        <p class="resume-org"><a href="https://telegram.me/MedAISummit" target="_blank" rel="noopener">MedAI Summit</a></p>
         <div class="resume-desc" data-en="&lt;ul&gt;&lt;li&gt;Identify, pitch, and negotiate sponsorship agreements with prospective corporate partners and brands.&lt;/li&gt;&lt;li&gt;Develop and execute sponsorship strategies to meet organizational revenue and brand visibility goals.&lt;/li&gt;&lt;/ul&gt;" data-fa="
           &lt;ul&gt;&lt;li&gt;شناسایی، پیشنهاد و مذاکره قراردادهای اسپانسرشیپ با شرکای تجاری.&lt;/li&gt;&lt;li&gt;توسعه و اجرای استراتژی‌های اسپانسرشیپ برای دستیابی به اهداف درآمدی و دیده‌شدن برند.&lt;/li&gt;&lt;/ul&gt;
         ">
@@ -1637,16 +1664,33 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
       else if (item.type === 'audio') inner = '<div class="mt-badge">' + T('صدا', 'Audio') + '</div>';
       else if (item.type === 'pdf') inner = '<div class="mt-badge">PDF</div>';
       else if (item.type === 'file') inner = '<div class="mt-badge">' + escHtml(extOf(item.name)) + '</div>';
-      else inner = '<div class="mt-link-type">' + T('لینک', 'LINK') + '</div>' +
-        '<div class="mt-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13.5l4-4"></path><path d="M7.8 16.2l-1.4 1.4a3.2 3.2 0 0 1-4.5-4.5l4-4a3.2 3.2 0 0 1 4.5 0"></path><path d="M16.2 7.8l1.4-1.4a3.2 3.2 0 0 1 4.5 4.5l-4 4a3.2 3.2 0 0 1-4.5 0"></path></svg></div>';
-
+      else {
+        var label = itemName(item), host = '', detail = '', badge = '↗';
+        try { var u = new URL(item.url); host = u.hostname; } catch (_) {}
+        if (host === 'medcardy-official.github.io') {
+          label += ' · MedCardy'; badge = 'MC';
+          detail = T('وب‌سایت مدکاردی', 'MedCardy website');
+        } else if (item.url === 'https://vrgl.ir/WaIuo') {
+          badge = 'V'; detail = T('دوره‌های مدیریت کسب‌وکار؛ آری یا خیر؟','Business management courses: yes or no?');
+        } else if (host) {
+          badge = host.slice(0,2).toUpperCase(); detail = u.pathname === '/' ? '' : u.pathname;
+        }
+        inner = '<span class="link-art" aria-hidden="true">' + escHtml(badge) + '</span>' +
+          '<span class="link-copy"><strong>' + escHtml(label) + '</strong>' +
+          (detail ? '<small>' + escHtml(detail) + '</small>' : '') +
+          '<bdi dir="ltr">' + escHtml(host) + '</bdi></span><span class="link-arrow" aria-hidden="true">↗</span>';
+      }
+      if (item.type === 'image') div.setAttribute('aria-label', T('نمایش عکس','View photo'));
       div.innerHTML = inner +
-        '<span class="mt-name">' + escHtml(itemName(item).slice(0, 60)) + '</span>' +
+        (item.type === 'image' || item.type === 'link' ? '' : '<span class="mt-name">' + escHtml(itemName(item).slice(0, 60)) + '</span>') +
         '<button class="mt-del" type="button" aria-label="حذف" data-del="' + idx + '">×</button>';
       strip.appendChild(div);
     });
   }
   function renderAll() {
+    document.querySelectorAll('a[href^="https://"]').forEach(function (a) {
+      a.dataset.destination = a.hostname + (a.pathname === '/' ? '' : a.pathname);
+    });
     document.querySelectorAll('.media-block[data-media]').forEach(function (b) {
       render(b.dataset.media);
     });
@@ -1681,7 +1725,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 
     var actions = '<a href="' + escHtml(item.url) + '" download="' + escHtml(itemName(item) || '') + '">' + T('دانلود', 'Download') + '</a>' +
                   '<a href="' + escHtml(item.url) + '" target="_blank" rel="noopener">' + T('باز کردن در تب جدید', 'Open in new tab') + '</a>';
-    bar.innerHTML = '<span class="mv-name">' + escHtml(itemName(item) || item.url) + '</span>' + actions +
+    bar.innerHTML = '<span class="mv-name">' + (item.type === 'image' ? '' : escHtml(itemName(item) || item.url)) + '</span>' + actions +
       '<button class="mv-close-inline" type="button" style="background:none;border:1px solid var(--line-faint);color:var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit;font-size:12px;">' + T('بستن', 'Close') + '</button>';
     bar.querySelector('.mv-close-inline').addEventListener('click', closeViewer);
     viewer.classList.add('open');
