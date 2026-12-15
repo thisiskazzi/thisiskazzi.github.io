@@ -794,18 +794,18 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     padding:clamp(124px,16vh,180px) var(--pad-x) 64px;
     background:none;border:0
   }
-  .hero {display:grid;grid-template-columns:44px minmax(0,1fr) clamp(84px,22vw,174px);column-gap:12px;justify-items:start;align-items:center}
-  .portrait {grid-column:1;grid-row:1/3;width:44px;height:44px}
-  .portrait img {width:44px;height:44px;border-radius:50%;object-fit:cover}
+  .hero {display:grid;grid-template-columns:64px minmax(0,1fr) clamp(80px,11vw,112px);column-gap:16px;justify-items:start;align-items:center}
+  .portrait {grid-column:1;grid-row:1/3;width:64px;height:64px}
+  .portrait img {width:64px;height:64px;border-radius:50%;object-fit:cover}
   .portrait svg {display:none}
   .hero h1,.hero .role {grid-column:2;min-width:0}
   .hero h1 {grid-row:1;align-self:end}
   .hero .role {grid-row:2;align-self:start;text-wrap:balance}
   .hero .scroll-cue {grid-row:3}
   .hero .scroll-cue {grid-column:1/-1}
-  .hero .mark {grid-column:3;grid-row:1/3;opacity:1;animation:none;align-self:center;justify-self:center;width:100%;height:auto;margin:0;filter:none}
+  .hero .mark {grid-column:3;grid-row:1/3;opacity:.7;animation:none;align-self:center;justify-self:center;width:100%;height:auto;margin:0;filter:none}
   .mark path {stroke:var(--accent);stroke-width:22}
-  .hero h1 {font:700 20px/20px Arial,sans-serif;letter-spacing:-.03em;margin:0;text-shadow:none}
+  .hero h1 {font:700 28px/1.15 Arial,sans-serif;letter-spacing:-.03em;margin:0;text-shadow:none}
   .hero .role {font-size:14px;line-height:18px;color:#efefef;font-weight:400;margin:2px 0 0;max-width:100%}
   .hero .scroll-cue {position:static;transform:none;flex-direction:row;gap:12px;margin-top:30px}
   .hero .scroll-cue span.line {height:28px}
@@ -846,7 +846,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 }
 @media screen and (max-width:760px) {
   .hero {padding-top:155px;padding-bottom:38px}
-  .hero {grid-template-columns:44px minmax(0,1fr) clamp(76px,24vw,144px)}
+  .hero {grid-template-columns:64px minmax(0,1fr) clamp(48px,16vw,84px);column-gap:10px}
   .resume-item-head,.work-item-head,.memory-head {flex-wrap:wrap;gap:4px 14px}
   .resume-item-head h4,.work-title,.memory-head h4 {flex-basis:100%}
   .resume-meta {margin-bottom:36px}
@@ -875,11 +875,15 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
 }
 @media screen and (max-width:360px) {
   .hero {column-gap:8px}
-  .hero h1 {font-size:18px}
+  .hero h1 {font-size:clamp(21px,7vw,25px)}
   .hero .role {font-size:12px}
 }
 @media screen {
-  .hero .mark {filter:drop-shadow(0 0 7px #d0d0d035)}
+  .hero .mark {filter:none}
+  header.site .brand svg {width:clamp(48px,6vw,62px);height:auto}
+  header.site .brand {min-height:36px}
+  @media(max-width:395px) {.hero h1 {font-size:clamp(20px,7vw,28px)}}
+  @media(max-width:325px) {.opening .hero {grid-template-columns:64px minmax(0,1fr) 40px;column-gap:7px}}
   .hero::after {
     content:"";position:absolute;pointer-events:none;bottom:0;inset-inline:0;
     height:clamp(90px,14vw,142px);opacity:.86;
@@ -1170,13 +1174,12 @@ html[lang="fa"] #works .entry-links {text-align:right}
 
 <header class="site">
   <div class="wrap header-inner">
-    <a class="brand" href="#top">
-      <svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M414 532 C414 480, 458 447, 504 447 C550 447, 594 480, 594 532" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path>
-        <path d="M245 546 L620 546 C630 546, 632 556, 626 566 L610 588 C604 598, 606 608, 616 610 L646 608 C656 606, 664 614, 660 624 L646 646 C640 656, 648 666, 658 664 L858 610" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path>
-        <path d="M520 662 L618 656" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></path>
+    <a class="brand" href="#top" aria-label="KazziBlanka">
+      <svg viewBox="222 424 660 264" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M414 532 C414 480, 458 447, 504 447 C550 447, 594 480, 594 532" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M245 546 L620 546 C630 546, 632 556, 626 566 L610 588 C604 598, 606 608, 616 610 L646 608 C656 606, 664 614, 660 624 L646 646 C640 656, 648 666, 658 664 L858 610" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M520 662 L618 656" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
-      <span>KAZZIBLANKA</span>
     </a>
 
     <nav class="site-nav" aria-label="Site outline">
@@ -1214,7 +1217,7 @@ html[lang="fa"] #works .entry-links {text-align:right}
     <path d="M520 662 L618 656"></path>
   </svg>
   <h1 class="">KazziBlanka</h1>
-  <p class="role" data-en="Personal website of Mohammad Hossein Kazemi" data-fa="وب‌سایت شخصی محمدحسین کاظمی">Personal website of Mohammad Hossein Kazemi</p>
+  <p class="role" data-en="Mohammad Hossein Kazemi" data-fa="محمدحسین کاظمی">Mohammad Hossein Kazemi</p>
 </section>
 
 <section id="about">
