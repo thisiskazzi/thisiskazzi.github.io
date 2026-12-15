@@ -1381,7 +1381,7 @@ html body :is(#top,#about,#resume,#works,#timeline,#contact) {scroll-margin-top:
 }
 
 @media screen {
-html body header#site .wrap.header-inner,html body #site .location-bar {
+html body header#site .wrap.header-inner {
  width:min(600px,90vw);margin-inline:auto;box-sizing:border-box;inset:auto;transform:none;
  display:flex;align-items:center;justify-content:space-between
 }
@@ -1392,8 +1392,8 @@ html body #site .brand span {display:inline;color:#151515;font:500 15px/22px Int
 html body #site .site-nav {order:0;width:auto;gap:14px;justify-content:space-between}
 html body #site .site-nav a {min-height:32px;font-size:12px}
 html body #site .site-nav a[aria-current] {color:black;font-weight:600;box-shadow:inset 0 -2px #151515}
-html body #site .location-bar {border-top:1px solid #eee;min-height:34px;font-size:12px;color:#686868;gap:6px}
-html body #site #section-picker {appearance:auto;min-width:0;max-width:76%;height:32px;border:0;background:transparent;color:#202020;font:inherit;font-weight:500;cursor:pointer;text-align:end;text-align-last:end;padding:0}
+
+
 html body #top .intro-profile .profile-caption {margin-top:5px;color:#666;text-wrap:pretty;line-height:1.55}
 html body #resume .wrap>.eyebrow {display:block;font-size:19px;color:#161616;padding-top:28px;text-transform:capitalize}
 html body #resume .wrap>.resume-block:first-of-type {padding-top:18px}
@@ -1403,12 +1403,22 @@ html body :is(#works,#resume) .wrap h3 {scroll-margin-top:calc(var(--nav-size,11
  html body header#site .wrap.header-inner {flex-wrap:wrap;gap:2px 6px;padding:7px 0 0}
  html body #site .site-nav {order:3;width:100%;gap:3px}
  html body #site .site-nav a {font-size:clamp(11px,3.2vw,13px)}
- html body #site .location-bar {font-size:11px;min-height:30px}
- html body #site #section-picker {height:29px;flex:1}
- html body #site .location-bar span {white-space:nowrap}
+
+
+
  html body #top .intro-profile h1 {font-size:18px;line-height:23px}
  html body #top .intro-profile .profile-caption {font-size:13px}
 }
+}
+
+@media screen {
+html body :is(#about,#resume) .wrap>.eyebrow,
+html body :is(#works,#timeline,#contact) .wrap>h2 {
+ display:block;font:var(--type);font-size:19px;line-height:1.45;
+ color:#161616;letter-spacing:normal;text-align:start;margin:0 0 18px
+}
+html body #about .wrap>.eyebrow {margin-bottom:18px}
+html body #resume .wrap>.resume-block:first-of-type {padding-top:0}
 }
 </style>
 <header class="site" id="site">
@@ -1445,10 +1455,7 @@ html body :is(#works,#resume) .wrap h3 {scroll-margin-top:calc(var(--nav-size,11
       </div>
     </div>
   </div>
-  <div class="location-bar">
-    <span data-en="Current section" data-fa="بخش فعلی">Current section</span>
-    <select id="section-picker" aria-label="Current section"></select>
-  </div>
+
 </header>
 
 <div class="opening" id="opening">
@@ -1485,31 +1492,15 @@ html body :is(#works,#resume) .wrap h3 {scroll-margin-top:calc(var(--nav-size,11
   }
   measureNav();
   const links = Array.from(nav.querySelectorAll('.site-nav a'));
-  const picker=nav.querySelector('#section-picker');
   function updateSection(){
     if(!document.getElementById('contact')) return;
-    const fa=document.documentElement.lang==='fa';
     const line=nav.getBoundingClientRect().bottom+42;
-    const rows=[];
+    const atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+    const current=atEnd?links.at(-1):links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=line).pop()||links[0];
     for(const a of links){
-      const section=document.querySelector(a.hash);
-      const label=a.textContent.trim();
-      rows.push({a,node:section,label});
-      const headings=Array.from(section.querySelectorAll('.resume-block>h3,.work-group>h3')).filter(h=>h.getClientRects().length);
-      headings.forEach((h,i)=>rows.push({a,node:h,label:label+' / '+(i+1).toLocaleString(fa?'fa-IR':'en-US')+'. '+h.textContent.trim()}));
-    }
-    const last=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
-    const active=last?rows.at(-1):rows.filter(r=>r.node.getBoundingClientRect().top<=line).pop()||rows[0];
-    links.forEach(a=>{
-      if(a===active.a) a.setAttribute('aria-current','location');
+      if(a===current) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
-    });
-    if(picker.options.length!==rows.length||rows.some((r,i)=>picker.options[i].text!==r.label)){
-      picker.replaceChildren(...rows.map((r,i)=>new Option(r.label,i)));
-      picker.setAttribute('aria-label',fa?'بخش فعلی':'Current section');
     }
-    picker.selectedIndex=rows.indexOf(active);
-    picker.onchange=()=>rows[picker.selectedIndex].node.scrollIntoView({block:'start'});
   }
   let pending=false;
   function scheduleSection(){
@@ -2778,7 +2769,6 @@ html body :is(#works,#resume) .wrap h3 {scroll-margin-top:calc(var(--nav-size,11
 
       var docClone = document.documentElement.cloneNode(true);
 
-      docClone.querySelector('#section-picker').replaceChildren();
       var bodyClone = docClone.querySelector('body');
       if (bodyClone) bodyClone.classList.remove('edit-mode');
 
