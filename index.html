@@ -1435,6 +1435,13 @@ html body :is(#resume,#works,#timeline,#contact) :is(a[href],.inline-links .medi
 html body :is(#resume,#works) :is(.link-copy strong,.link-arrow,.paper-links svg:last-child,.entry-links a::after) {color:#111}
 html body #contact :is(.contact-link,.brand-row a) {grid-template-columns:clamp(78px,23vw,126px) minmax(0,1fr)}
 }
+
+@media screen {
+html body :is(#resume,#works,#timeline,#contact) :is(a[href],.inline-links .media-thumb.is-link),
+html body :is(#resume,#works,#timeline,#contact) :is(a[href],.inline-links .media-thumb.is-link) :is(strong,b,span,bdi,.link-copy) {
+ font-weight:400!important
+}
+}
 </style>
 <header class="site" id="site">
   <div class="wrap header-inner">
