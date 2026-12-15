@@ -1477,7 +1477,7 @@ html body header#site.site {
  box-shadow:0 3px 14px #00000004
 }
 html body header#site .wrap.header-inner {
- display:grid;width:min(820px,96%);margin-inline:auto;grid-template-columns:1fr minmax(0,min(414px,48vw)) 1fr;align-items:center;gap:0;padding:0;min-height:62px
+ display:grid;width:min(600px,88vw);margin-inline:auto;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:36px;padding:0;min-height:62px
 }
 html body header#site .brand {justify-self:start;grid-column:1;grid-row:1;gap:9px;min-height:32px;text-decoration:none}
 html body header#site .brand svg {width:48px;height:26px}
@@ -1487,23 +1487,23 @@ html body header#site .site-nav {
  grid-column:2;grid-row:1;width:100%;gap:0;flex:none;margin:0;padding:0;border:0
 }
 html body header#site .site-nav a {
- position:relative;display:flex;justify-content:center;padding:0 4px;
+ position:relative;display:flex;justify-content:center;padding:0;
  min-height:62px;font:400 clamp(11px,3.35vw,13px)/1.4 Inter,Arial,sans-serif;
  color:#616161;border:0;box-shadow:none;background:none;text-decoration:none
 }
 html body header#site .site-nav a:is(:hover,[aria-current]) {color:#000;box-shadow:none}
 html body header#site .site-nav a[aria-current]::after {
- content:"";display:block;position:absolute;inset:auto 4px -1px;height:2px;
+ content:"";display:block;position:absolute;inset:auto 0 -1px;height:2px;
  width:auto;background:#111;border-radius:2px;opacity:1;transform:none
 }
 html body header#site a:focus-visible {outline:2px solid #333;outline-offset:1px;border-radius:3px}
 @media(max-width:680px){
- html body header#site .wrap.header-inner {width:98%;grid-template-columns:clamp(34px,10vw,62px) minmax(0,1fr) clamp(34px,10vw,62px);min-height:54px}
+ html body header#site .wrap.header-inner {gap:clamp(9px,3.5vw,24px);min-height:54px}
  html body header#site .brand span {display:none}
  html body header#site .brand svg {width:clamp(30px,8.5vw,46px)}
- html body header#site .site-nav {max-width:400px;justify-self:center}
- html body header#site .site-nav a {min-height:54px;padding:0 1px;font-size:clamp(10px,2.95vw,13px)}
- html body header#site .site-nav a[aria-current]::after {inset-inline:1px}
+
+ html body header#site .site-nav a {min-height:54px;padding:0;font-size:clamp(10px,2.95vw,13px)}
+
 }
 }
 </style>
