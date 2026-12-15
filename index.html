@@ -1117,6 +1117,49 @@ html[lang="fa"] #life-axis .edge,html[lang="fa"] #life-days span {direction:rtl}
 #life-links a:hover {text-decoration:underline}
 #timeline .live {color:#ff5656}
 
+
+/* Consistent hierarchy for experience, education, memories and publications. */
+:is(#resume,#works) :is(.resume-item,.memory-item,.work-item) {
+  display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px;
+  --entry-text:clamp(14px,1.3vw,16px)
+}
+:is(#resume,#works) :is(.resume-item-head,.memory-head,.work-item-head) {
+  order:0;min-width:0;margin:0
+}
+html[lang="en"] :is(#resume,#works) :is(.resume-item-head,.memory-head,.work-item-head) {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:5px;align-items:start;justify-items:start
+}
+:is(#resume,#works) :is(.resume-item-head h4,.memory-head h4,.work-title) {
+  margin:0;max-width:none;min-width:0;font-size:clamp(18px,2vw,22px);
+  font-weight:600;line-height:1.45;color:var(--line);overflow-wrap:anywhere;text-wrap:pretty
+}
+:is(#resume,#works) :is(.resume-date,.memory-date,.work-date) {
+  margin:0;font-size:clamp(13px,1.15vw,15px);font-weight:700;line-height:1.5;
+  color:var(--line);font-variant-numeric:tabular-nums
+}
+:is(#resume,#works) :is(.resume-org,.memory-place,.publication-source) {
+  order:1;margin:0;max-width:none;font-size:var(--entry-text);line-height:1.65;
+  font-weight:400;color:#ccc
+}
+:is(#resume,#works) :is(.paper-links,.entry-links,.media-block:has(.inline-links)) {
+  order:2;margin:0;min-width:0;max-width:100%
+}
+:is(#resume,#works) :is(.inline-links,.resume-org,.entry-links) :is(.is-link,a) {
+  font-size:14px;font-weight:600;color:var(--line)
+}
+:is(#resume,#works) :is(.resume-desc,.memory-text,.work-desc:not(.publication-source,.entry-links)) {
+  order:3;margin:0;max-width:none;font-size:var(--entry-text);line-height:1.8;
+  color:#c8c8c8;font-weight:400
+}
+#resume .resume-desc li {line-height:1.75;margin-block:0 4px}
+#resume .resume-desc li:last-child {margin-bottom:0}
+#resume .resume-desc li::before {content:"•";color:#aaa}
+:is(#resume,#works) :is(.media-block:not(:has(.inline-links)),.work-tags:not(.paper-links)) {order:4;margin:0}
+#works .entry-links {text-align:start}
+#works .entry-links a {max-width:100%;overflow-wrap:anywhere}
+#works .entry-links a::before,#works .entry-links a::after {flex:none}
+html[lang="fa"] #works .entry-links {text-align:right}
+
 @media print {.portrait {display:none}}
 </style>
 <style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style><style>.lottie-animation-container{width:var(--lottie-animation-container-width);height:var(--lottie-animation-container-height);background-color:var(--lottie-animation-container-background-color);overflow:hidden;margin:var(--lottie-animation-margin)}.lottie-animation-container svg{transform:scale(var(--lottie-animation-scale))}</style>
@@ -1536,7 +1579,8 @@ html[lang="fa"] #life-axis .edge,html[lang="fa"] #life-days span {direction:rtl}
           <p class="work-title" data-en="Telegram — @KazziWorks" data-fa="تلگرام — KazziWorks@">Telegram — @KazziWorks</p>
           <span class="work-date" data-en="Updates" data-fa="ترکیبی">Updates</span>
         </div>
-        <p class="work-desc" data-en="Main channel for posts, files, and updates. &lt;a href='https://t.me/KazziWorks' target='_blank' rel='noopener'&gt;t.me/KazziWorks&lt;/a&gt;" data-fa="کانال اصلی برای پست‌ها، فایل‌ها و به‌روزرسانی‌ها. &lt;a href=&quot;https://t.me/KazziWorks&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;t.me/KazziWorks&lt;/a&gt;">Main channel for posts, files, and updates. <a href='https://t.me/KazziWorks' target='_blank' rel='noopener'>t.me/KazziWorks</a></p>
+        <div class="work-desc entry-links"><a href='https://t.me/KazziWorks' target='_blank' rel='noopener'>t.me/KazziWorks</a></div>
+        <p class="work-desc" data-en="Main channel for posts, files, and updates." data-fa="کانال اصلی برای پست‌ها، فایل‌ها و به‌روزرسانی‌ها.">Main channel for posts, files, and updates.</p>
         <div class="media-block" data-media="work-ch-tg"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="work-ch-tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1547,7 +1591,8 @@ html[lang="fa"] #life-axis .edge,html[lang="fa"] #life-days span {direction:rtl}
           <p class="work-title" data-en="Instagram — @thisiskazzi" data-fa="اینستاگرام — thisiskazzi@">Instagram — @thisiskazzi</p>
           <span class="work-date" data-en="Visual" data-fa="تصویری">Visual</span>
         </div>
-        <p class="work-desc" data-en="Visual posts and behind the scenes. &lt;a href='https://www.instagram.com/thisiskazzi/' target='_blank' rel='noopener'&gt;instagram.com/thisiskazzi&lt;/a&gt;" data-fa="پست‌های تصویری و پشت‌صحنه. &lt;a href=&quot;https://www.instagram.com/thisiskazzi/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;instagram.com/thisiskazzi&lt;/a&gt;">Visual posts and behind the scenes. <a href='https://www.instagram.com/thisiskazzi/' target='_blank' rel='noopener'>instagram.com/thisiskazzi</a></p>
+        <div class="work-desc entry-links"><a href='https://www.instagram.com/thisiskazzi/' target='_blank' rel='noopener'>instagram.com/thisiskazzi</a></div>
+        <p class="work-desc" data-en="Visual posts and behind the scenes." data-fa="پست‌های تصویری و پشت‌صحنه.">Visual posts and behind the scenes.</p>
         <div class="media-block" data-media="work-ch-ig"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="work-ch-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1558,7 +1603,8 @@ html[lang="fa"] #life-axis .edge,html[lang="fa"] #life-days span {direction:rtl}
           <p class="work-title" data-en="GitHub — @thisiskazzi" data-fa="گیت‌هاب — thisiskazzi@">GitHub — @thisiskazzi</p>
           <span class="work-date" data-en="Code" data-fa="کد">Code</span>
         </div>
-        <p class="work-desc" data-en="Projects and source code. &lt;a href='https://github.com/thisiskazzi' target='_blank' rel='noopener'&gt;github.com/thisiskazzi&lt;/a&gt;" data-fa="پروژه‌ها و کدهای من. &lt;a href=&quot;https://github.com/thisiskazzi&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;github.com/thisiskazzi&lt;/a&gt;">Projects and source code. <a href='https://github.com/thisiskazzi' target='_blank' rel='noopener'>github.com/thisiskazzi</a></p>
+        <div class="work-desc entry-links"><a href='https://github.com/thisiskazzi' target='_blank' rel='noopener'>github.com/thisiskazzi</a></div>
+        <p class="work-desc" data-en="Projects and source code." data-fa="پروژه‌ها و کدهای من.">Projects and source code.</p>
         <div class="media-block" data-media="work-ch-gh"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="work-ch-gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -1569,7 +1615,8 @@ html[lang="fa"] #life-axis .edge,html[lang="fa"] #life-days span {direction:rtl}
           <p class="work-title" data-en="ORCID — 0009-0001-5252-1276" data-fa="ORCID — 0009-0001-5252-1276">ORCID — 0009-0001-5252-1276</p>
           <span class="work-date" data-en="Research" data-fa="پژوهشی">Research</span>
         </div>
-        <p class="work-desc" data-en="Academic profile and publications. &lt;a href='https://orcid.org/0009-0001-5252-1276' target='_blank' rel='noopener'&gt;orcid.org/0009-0001-5252-1276&lt;/a&gt;" data-fa="پروفایل علمی و انتشارات. &lt;a href=&quot;https://orcid.org/0009-0001-5252-1276&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;orcid.org/0009-0001-5252-1276&lt;/a&gt;">Academic profile and publications. <a href='https://orcid.org/0009-0001-5252-1276' target='_blank' rel='noopener'>orcid.org/0009-0001-5252-1276</a></p>
+        <div class="work-desc entry-links"><a href='https://orcid.org/0009-0001-5252-1276' target='_blank' rel='noopener'>orcid.org/0009-0001-5252-1276</a></div>
+        <p class="work-desc" data-en="Academic profile and publications." data-fa="پروفایل علمی و انتشارات.">Academic profile and publications.</p>
         <div class="media-block" data-media="work-ch-orcid"><div class="media-strip"></div>
           <button type="button" class="media-add" data-add="work-ch-orcid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-en="Add media" data-fa="افزودن رسانه">Add media</span></button>
         </div>
@@ -2161,7 +2208,7 @@ html[lang="fa"] #life-axis .edge,html[lang="fa"] #life-days span {direction:rtl}
     '.resume-item-head h4', '.resume-date', '.resume-org', '.resume-desc',
     '.memory-head h4', '.memory-date', '.memory-place', '.memory-text',
     '.work-group > h3',
-    '.work-title', '.work-date', '.work-desc', '.work-tags span',
+    '.work-title', '.work-date', '.work-desc:not(.entry-links)', '.work-tags span',
     '.skill-group h4', '.skill-tags > span',
     '#contact .eyebrow', '#contact h2', '.contact-link',
     'footer .wrap > span'
