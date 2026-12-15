@@ -1445,12 +1445,12 @@ html body :is(#resume,#works,#timeline,#contact) :is(a[href],.inline-links .medi
 
 @media screen {
 html body :is(#resume,#works,#timeline) .wrap a::after,
-html body :is(#resume,#works,#timeline) .wrap .link-arrow,
+html body :is(#resume,#works,#timeline) .wrap .inline-links .media-thumb.is-link .link-arrow,
 html body #works .wrap .paper-links a svg:last-child {
  color:#000;opacity:1;filter:none
 }
 html body #works .wrap .paper-links a svg:last-child {stroke:currentColor}
-html body #contact .wrap .contact-link {
+html body #contact .wrap a.contact-link[href] {
  display:inline-block;direction:ltr;width:auto;margin:10px 0 0;padding:0 0 7px;
  font:400 clamp(17px,3vw,21px)/1.45 Inter,Arial,sans-serif;
  border-bottom:1px solid #aaa;text-decoration:none
