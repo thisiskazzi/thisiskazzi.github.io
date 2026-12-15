@@ -1180,23 +1180,21 @@ html[lang="fa"] #works .entry-links {text-align:right}
   .opening .hero .wave {height:var(--wave-h);max-height:none}
   .intro-layout {flex:1;min-height:110px;container-type:size;display:grid;place-items:center}
   .intro-profile {
-    --photo:min(333px,42cqw,76cqh);
-    display:grid;grid-template-columns:var(--photo) minmax(0,1fr);
-    grid-template-rows:auto 1fr;width:100%;height:calc(var(--photo)*438/333);
-    column-gap:clamp(16px,5cqw,48px);align-items:center
+    --photo:min(96px,40cqh,23cqw);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100%;gap:min(4cqh,16px)
   }
-  .intro-profile .portrait {grid-column:1;grid-row:1/3;align-self:start;width:100%;height:calc(var(--photo)*438/333)}
-  .intro-profile .portrait img {width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0}
-  .opening .intro-profile h1 {grid-column:2;grid-row:1;align-self:start;justify-self:center;text-align:center;
-    font:500 clamp(18px,3.55cqw,29px)/1.45 Vazirmatn,sans-serif;letter-spacing:normal;
-    text-wrap:balance;padding-top:min(3cqh,16px);margin:0;color:#eee}
-  .opening .intro-profile .mark {grid-column:2;grid-row:2;align-self:center;justify-self:center;
-    width:min(35%,45cqh,148px);max-width:100%;height:auto;opacity:.8}
+  .intro-profile .portrait {order:0;width:var(--photo);height:var(--photo);border-radius:50%;overflow:hidden}
+  .intro-profile .portrait img {width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
+  .opening .intro-profile h1 {order:1;align-self:center;text-align:center;
+    font:500 min(clamp(16px,3.55cqw,29px),15cqh)/1.32 Vazirmatn,sans-serif;letter-spacing:normal;
+    text-wrap:balance;margin:0;color:#eee}
+  .opening .intro-profile .mark {order:2;align-self:center;
+    width:min(30%,38cqh,104px);max-width:100%;height:auto;opacity:.8}
   header.site .brand span {font:700 clamp(12px,1.35vw,16px)/1.2 Arial,sans-serif;letter-spacing:-.02em}
   @media(max-width:540px) {
-    .intro-profile {--photo:min(43cqw,76cqh);column-gap:13px}
-    .opening .intro-profile h1 {font-size:clamp(14px,4.4cqw,18px)}
-    .opening .intro-profile .mark {width:min(50%,40cqh)}
+    .intro-profile {--photo:min(76px,36cqh)}
+    .opening .intro-profile h1 {font-size:min(5cqw,13cqh,18px)}
     .opening #about {padding-block:clamp(12px,4dvh,36px)}
   }
   @media(max-height:670px) {
@@ -1206,7 +1204,7 @@ html[lang="fa"] #works .entry-links {text-align:right}
   @media(max-height:500px) {
     .intro-layout {min-height:65px}
     .opening .hero {--wave-h:6dvh;padding-top:calc(var(--nav-size,72px) + 4px)}
-    .opening .intro-profile h1 {font-size:clamp(13px,3.6dvh,18px);padding-top:0}
+    .opening .intro-profile h1 {font-size:min(13cqh,3.6dvh,18px);padding-top:0}
     .opening #about {padding-block:5px}
   }
 }
