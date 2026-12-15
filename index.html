@@ -1333,6 +1333,52 @@ html body #works .wrap .work-group:not([hidden]):has(.work-item) ~ .work-group:h
  html body #resume .skills-grid {--date:105px}
 }
 }
+
+@media screen {
+html body {padding-top:var(--nav-size,72px)}
+html body header.site {
+ position:fixed;inset:0 0 auto;z-index:100;width:100%;margin:0;
+ background:rgba(255,255,255,.95);backdrop-filter:blur(16px);
+ border-bottom:1px solid #eaeaea;padding-top:env(safe-area-inset-top,0px)
+}
+html body header.site .wrap.header-inner {
+ width:min(600px,88vw);margin:auto;padding:14px 0;gap:12px;
+ flex-wrap:nowrap;font-size:13px;line-height:20px
+}
+html body header.site .brand svg {width:50px;height:34px}
+html body header.site .site-nav {
+ gap:clamp(12px,2.4vw,22px);width:auto;order:0;overflow:visible;flex-wrap:nowrap
+}
+html body header.site .site-nav a {min-height:36px;color:#555;font-weight:500;white-space:nowrap}
+html body header.site .site-nav a:is(:hover,[aria-current]) {color:#111;text-decoration:none;box-shadow:inset 0 -2px #222}
+html body header.site .lang-switch {gap:0;background:#f2f2f2;padding:3px;border-radius:20px;direction:ltr}
+html body header.site .lang-switch button {width:32px;height:28px;justify-content:center;border-radius:16px;font:500 11px Inter,Arial,sans-serif;text-decoration:none}
+html body header.site .lang-switch button[aria-pressed=true] {color:white;background:#202020;text-decoration:none}
+html body .opening {
+ display:flex;flex-direction:column;justify-content:center;
+ min-height:calc(100vh - var(--nav-size,72px));min-height:calc(100dvh - var(--nav-size,72px));
+ box-sizing:border-box;padding:24px 0;border-bottom:1px solid #dcdcdc
+}
+html body .opening :is(#top,#about) {margin:0;width:100%}
+html body .opening #top {padding:0 0 clamp(56px,11dvh,106px)}
+html body .opening #top .wave {bottom:10%;height:28%}
+html body #resume .wrap>.resume-block:first-of-type {border-top:none;margin-top:0;padding-top:36px}
+html body :is(#top,#about,#resume,#works,#timeline,#contact) {scroll-margin-top:calc(var(--nav-size,72px) + 12px)}
+@media(max-width:620px){
+ html body header.site .wrap.header-inner {flex-wrap:wrap;gap:2px 8px;padding:7px 0 4px}
+ html body header.site .site-nav {order:3;width:100%;justify-content:space-between;gap:3px;font-size:clamp(11px,3.3vw,13px)}
+ html body header.site .brand {gap:7px}
+ html body header.site .brand span {display:inline;color:#191919;font:500 13px Inter,Arial,sans-serif}
+ html body header.site .brand svg {width:37px;height:30px}
+}
+@media(max-height:500px){
+ html body .opening {padding:8px 0}
+ html body .opening #top {padding-bottom:24px}
+ html body .opening #top .wave {height:18px;bottom:2px}
+ html body #top .portrait {width:66px;height:66px}
+ html body #about .wrap .about-grid p {line-height:20px}
+}
+}
 </style>
 <header class="site">
   <div class="wrap header-inner">
@@ -1400,9 +1446,23 @@ html body #works .wrap .work-group:not([hidden]):has(.work-item) ~ .work-group:h
   const opening = document.querySelector('.opening');
   const nav = document.querySelector('header.site');
   function measureNav() {
-    opening.style.setProperty('--nav-size', nav.getBoundingClientRect().height + 'px');
+    document.body.style.setProperty('--nav-size', nav.getBoundingClientRect().height + 'px');
   }
   measureNav();
+  const links = Array.from(nav.querySelectorAll('.site-nav a'));
+  function updateSection(){
+    const line=nav.getBoundingClientRect().bottom+window.innerHeight*.23;
+    const atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+    const current=atEnd?links[links.length-1]:links.filter(a=>document.querySelector(a.hash)?.getBoundingClientRect().top<=line).pop()||links[0];
+    links.forEach(a=>{
+      if(a===current) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll',updateSection,{passive:true});
+  window.addEventListener('resize',updateSection);
+  window.addEventListener('load',updateSection);
+  updateSection();
   if ('ResizeObserver' in window) new ResizeObserver(measureNav).observe(nav);
   else window.addEventListener('resize',measureNav);
 })();
