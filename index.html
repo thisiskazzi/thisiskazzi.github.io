@@ -1336,7 +1336,7 @@ html body #works .wrap .work-group:not([hidden]):has(.work-item) ~ .work-group:h
 
 @media screen {
 html body {padding-top:var(--nav-size,72px)}
-html body header.site {
+html body header.site:is(header,#site) {
  position:fixed;inset:0 0 auto;z-index:100;width:100%;margin:0;
  background:rgba(255,255,255,.95);backdrop-filter:blur(16px);
  border-bottom:1px solid #eaeaea;padding-top:env(safe-area-inset-top,0px)
@@ -1354,7 +1354,7 @@ html body header.site .site-nav a:is(:hover,[aria-current]) {color:#111;text-dec
 html body header.site .lang-switch {gap:0;background:#f2f2f2;padding:3px;border-radius:20px;direction:ltr}
 html body header.site .lang-switch button {width:32px;height:28px;justify-content:center;border-radius:16px;font:500 11px Inter,Arial,sans-serif;text-decoration:none}
 html body header.site .lang-switch button[aria-pressed=true] {color:white;background:#202020;text-decoration:none}
-html body .opening {
+html body .opening:is(.opening,#opening) {
  display:flex;flex-direction:column;justify-content:center;
  min-height:calc(100vh - var(--nav-size,72px));min-height:calc(100dvh - var(--nav-size,72px));
  box-sizing:border-box;padding:24px 0;border-bottom:1px solid #dcdcdc
@@ -1372,7 +1372,7 @@ html body :is(#top,#about,#resume,#works,#timeline,#contact) {scroll-margin-top:
  html body header.site .brand svg {width:37px;height:30px}
 }
 @media(max-height:500px){
- html body .opening {padding:8px 0}
+ html body .opening:is(.opening,#opening) {padding:8px 0}
  html body .opening #top {padding-bottom:24px}
  html body .opening #top .wave {height:18px;bottom:2px}
  html body #top .portrait {width:66px;height:66px}
