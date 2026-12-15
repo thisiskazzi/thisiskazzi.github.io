@@ -1308,6 +1308,31 @@ html body #top .domain {text-decoration:none}
 html body #resume .resume-desc li {line-height:23px}
 html body #resume .resume-desc li::before {top:0}
 }
+
+@media screen {
+html body :is(#resume,#works) {--date:168px}
+html body :is(#resume,#works) .wrap :is(.resume-date,.memory-date,.work-date) {
+ white-space:nowrap;overflow-wrap:normal;word-break:normal;text-wrap:nowrap;
+ font-size:13px;font-variant-numeric:tabular-nums;line-height:25px;padding:0;color:#686868;
+}
+html body #resume .wrap>.resume-block,html body :is(#works,#timeline,#contact) {
+ margin-top:36px;padding-top:30px;border-top:1px solid #dcdcdc
+}
+html body :is(#resume,#works) .wrap :is(h3,h2) {font-weight:500;font-size:16px}
+html body :is(#resume,#works) .wrap :is(.resume-item,.memory-item,.work-item) {margin:0}
+html body :is(#resume,#works) .wrap :is(.resume-item,.memory-item,.work-item) ~ :is(.resume-item,.memory-item,.work-item),
+html body #works .wrap .work-group:not([hidden]):has(.work-item) ~ .work-group:has(.work-item) {
+ margin-top:22px;padding-top:22px;border-top:1px dashed #dedede
+}
+@media(max-width:560px){
+ html body :is(#resume,#works) .wrap :is(.resume-item,.memory-item,.work-item) {grid-template-columns:minmax(0,1fr)}
+ html body :is(#resume,#works) .wrap :is(.resume-item,.memory-item,.work-item)>*,
+ html body :is(#resume,#works) .wrap :is(h4,.work-title) {grid-column:1;grid-row:auto}
+ html body :is(#resume,#works) .wrap :is(.resume-date,.memory-date,.work-date) {grid-area:1/1;font-size:12px}
+ html body :is(#resume,#works) .wrap :is(h4,.work-title) {font-weight:500}
+ html body #resume .skills-grid {--date:105px}
+}
+}
 </style>
 <header class="site">
   <div class="wrap header-inner">
@@ -1386,9 +1411,7 @@ html body #resume .resume-desc li::before {top:0}
   <div class="wrap">
     <span class="eyebrow" data-en="resume" data-fa="رزومه">resume</span>
     <h2 data-en="Mohammad Hossein Kazemi" data-fa="محمدحسین کاظمی" class="">Mohammad Hossein Kazemi</h2>
-    <div class="resume-meta">
-      <span data-en="Iran · Tehran · kazemi.mh@outlook.com · 0912 0921 084 · DoB: 1 October 2003" data-fa="ایران · تهران · kazemi.mh@outlook.com · ۰۹۱۲ ۰۹۲۱ ۰۸۴ · متولد ۹ مهر ۱۳۸۲" class="">Iran · Tehran · kazemi.mh@outlook.com · 0912 0921 084 · DoB: 1 October 2003</span>
-    </div>
+    
 
     <div class="resume-block">
       <h3 data-en="Experience" data-fa="تجربیات کاری" class="">Experience</h3>
@@ -2351,7 +2374,7 @@ html body #resume .resume-desc li::before {top:0}
   var EDITABLE_SEL = [
     '.hero h1',
     '#about .eyebrow', '#about h2', '#about p',
-    '#resume .eyebrow', '#resume h2', '#resume .resume-meta span',
+    '#resume .eyebrow', '#resume h2',
     '.resume-block > h3',
     '.resume-item-head h4', '.resume-date', '.resume-org', '.resume-desc',
     '.memory-head h4', '.memory-date', '.memory-place', '.memory-text',
